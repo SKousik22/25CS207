@@ -26,7 +26,7 @@ const CONTENT = [
         items: [
           { type: "slides", title: "Pseudocode & expressing algorithms", url: "https://drive.google.com/file/d/1QcP8SiNUXGEhFMTf--kXx8bqAujCdsyJ/view?usp=drive_link" },
           { type: "slides", title: "Performance analysis – space & time complexity", url: "https://drive.google.com/file/d/1AAFLeX4bWp35inUSFwCpIHDaBtITy_4o/view?usp=drive_link" },
-          { type: "slides", title: "Asymptotic notations – Big-O, Ω, Θ", url: "#" },
+          { type: "slides", title: "Asymptotic notations – Big-O, Ω, Θ", url: "https://drive.google.com/file/d/17zaOQDvlrCP4I0rnGTyR_Vueo4yE_njj/view?usp=drive_link" },
           { type: "slides", title: "Randomized algorithms", url: "#" },
           { type: "slides", title: "Substitution method", url: "#" },
           { type: "slides", title: "Recurrence tree method", url: "#" },
