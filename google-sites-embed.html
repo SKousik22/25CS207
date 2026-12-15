@@ -1,0 +1,2373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course Materials</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  color-scheme: dark;
+  --bg: #060a10; --surface: #0c131e; --surface-2: #101a29; --text: #e4ecf7; --muted: #8796ad; --line: #1a2738;
+  --rule: #2a3e5a; --ink: #03060b; --neon: #39ff88; --accent: #22d3ee; --hot: #ff3d71;
+  --t-notes: #ff4d6d; --t-slides: #ffb020; --t-code: #39ff88; --t-video: #c77dff;
+  --t-practice: #22d3ee; --t-reading: #5b9dff; --t-link: #8796ad;
+  --easy: #39ff88; --medium: #ffd23f; --hard: #ff4d6d;
+  --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --body: "Source Sans 3", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --glow: 0 0 0 1px rgba(57,255,136,.35), 0 0 24px -4px rgba(57,255,136,.35);
+  --shadow: 0 18px 40px -24px rgba(0, 0, 0, .9);
+}
+/* A* background canvas */
+body { position: relative; }
+#astarBg { position: absolute; top: 0; left: 0; width: 100%; pointer-events: none; opacity: .45; }
+body > *:not(#astarBg) { position: relative; z-index: 1; }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { margin: 0; color: var(--text); font: 16.5px/1.55 var(--body);
+  background: var(--bg) radial-gradient(1200px 600px at 100% 0, rgba(34,211,238,.06), transparent 60%) fixed; }
+::selection { background: var(--neon); color: var(--ink); }
+.wrap { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
+a { color: var(--accent); }
+.mono { font-family: var(--mono); }
+.muted { color: var(--muted); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.ic { width: 15px; height: 15px; flex: none; }
+:focus-visible { outline: 2px solid var(--neon); outline-offset: 2px; }
+
+/* ---------------- Header ---------------- */
+.hero { position: relative; color: #fff; background-color: var(--ink); overflow: hidden;
+  background-image:
+    linear-gradient(rgba(57,255,136,.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(57,255,136,.07) 1px, transparent 1px),
+    radial-gradient(circle at 88% 10%, rgba(34,211,238,.22), transparent 45%),
+    radial-gradient(circle at 10% 110%, rgba(57,255,136,.16), transparent 45%);
+  background-size: 28px 28px, 28px 28px, 100% 100%, 100% 100%;
+  padding: 56px 0 0; border-bottom: 1px solid var(--neon); box-shadow: 0 1px 24px rgba(57,255,136,.35); }
+.hero-in { display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; }
+.kicker { font: 500 .74rem/1.3 var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--neon); margin: 0; }
+.hero .kicker::before { content: "> "; opacity: .7; }
+.hero h1 { font: 700 clamp(2.1rem, 5.6vw, 3.6rem)/1.04 var(--display); letter-spacing: -.025em;
+  margin: 14px 0 22px; max-width: 760px; text-shadow: 0 0 28px rgba(34,211,238,.25); }
+.hero h1::after { content: "_"; color: var(--neon); margin-left: 4px; animation: blink 1.1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.instructor { display: flex; align-items: center; gap: 12px; margin: 0; font-size: 1.05rem; line-height: 1.2; }
+.instructor small { display: block; font: 500 .68rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.avatar { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 10px;
+  background: var(--neon); color: var(--ink); font: 700 .95rem var(--mono); box-shadow: 0 0 18px rgba(57,255,136,.5); }
+.stats { display: grid; grid-template-columns: repeat(6, 1fr); margin-top: 40px;
+  border-top: 1px solid rgba(57,255,136,.2); }
+.stats span { padding: 16px 0 18px; font-size: .86rem; color: var(--muted); border-left: 1px solid rgba(57,255,136,.12); padding-left: 16px; }
+.stats span:first-child { border-left: 0; padding-left: 0; }
+.stats strong { display: block; font: 700 1.6rem/1.1 var(--mono); color: var(--neon); text-shadow: 0 0 14px rgba(57,255,136,.55); }
+.stats span:nth-child(2n) strong { color: var(--accent); text-shadow: 0 0 14px rgba(34,211,238,.55); }
+
+/* Syllabus download button */
+.syllabus-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 20px;
+  padding: 10px 22px; font: 700 .85rem var(--mono); color: var(--ink); text-decoration: none;
+  background: var(--accent); border-radius: 10px; letter-spacing: .04em; text-transform: uppercase;
+  box-shadow: 0 0 18px rgba(34,211,238,.4); transition: background .2s, box-shadow .2s; }
+.syllabus-btn:hover { background: var(--neon); box-shadow: 0 0 22px rgba(57,255,136,.5); }
+.syllabus-btn[hidden] { display: none; }
+
+/* ---------------- Course at a glance: floating cards ---------------- */
+.glance-wrap { padding: 38px 0 10px; }
+.glance-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.glance-head h2 { margin: 0; font: 700 1.45rem var(--display); letter-spacing: -.01em; }
+.glance-head h2::before { content: "// "; color: var(--neon); font-family: var(--mono); font-weight: 500; }
+.glance-head span { font: 500 .72rem var(--mono); color: var(--muted); letter-spacing: .1em; text-transform: uppercase; }
+.glance { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; align-items: start; }
+.g-slot { animation: rise .7s cubic-bezier(.2,.75,.25,1) both; animation-delay: calc(var(--i) * 140ms + 100ms); }
+.g-card { position: relative; display: flex; flex-direction: column; gap: 8px; height: auto; padding: 18px 18px 16px;
+  color: var(--text); text-decoration: none; border-radius: 14px; border: 1px solid var(--line);
+  background: linear-gradient(160deg, var(--surface-2), var(--surface) 60%);
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255,255,255,.04);
+  transition: border-color .25s, box-shadow .25s, translate .25s; }
+.g-card::before { content: ""; position: absolute; left: 18px; right: 18px; top: -1px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--c), transparent); }
+.g-card:hover, .g-card:focus-within { border-color: var(--c);
+  box-shadow: 0 0 0 1px var(--c), 0 18px 40px -18px var(--c); }
+.g-no { font: 700 2rem/1 var(--mono); color: var(--c); text-shadow: 0 0 16px var(--c); }
+.g-title { font: 700 1.08rem/1.25 var(--display); color: var(--text); text-decoration: none; }
+.g-title:hover { color: var(--c); }
+
+/* cascading tree: module > unit > topics */
+.g-tree { display: grid; gap: 2px; margin-top: 2px; }
+.g-unit > summary { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 8px;
+  padding: 6px 8px 6px 2px; border-radius: 8px; cursor: pointer; list-style: none;
+  font-size: .86rem; color: var(--text); }
+.g-unit > summary::-webkit-details-marker { display: none; }
+.g-unit > summary::before { content: ""; width: 0; height: 0; margin-left: 3px;
+  border-left: 5px solid var(--c); border-top: 4px solid transparent; border-bottom: 4px solid transparent;
+  transition: transform .18s ease; transform-origin: 30% 50%; }
+.g-unit[open] > summary::before { transform: rotate(90deg); }
+.g-unit > summary:hover { background: color-mix(in srgb, var(--c) 9%, transparent); }
+.g-uno { display: none; }
+.g-uname { font-weight: 600; line-height: 1.3; }
+.g-ucount { font: 500 .68rem var(--mono); color: var(--muted); background: var(--surface-2);
+  border: 1px solid var(--line); border-radius: 99px; padding: 1px 7px; }
+.g-topics { margin: 2px 0 8px; padding: 0 0 0 10px; list-style: none; counter-reset: t;
+  border-left: 1px dashed var(--line); margin-left: 5px; display: grid; gap: 4px; }
+.g-topics li { counter-increment: t; font-size: .81rem; line-height: 1.35;
+  padding-left: 22px; position: relative; }
+.g-topics li::before { content: counter(t, decimal-leading-zero); position: absolute; left: 0; top: 1px;
+  font: 500 .66rem/1.5 var(--mono); color: var(--c); opacity: .75; }
+.g-topic { display: block; color: var(--muted); text-decoration: none; border-radius: 5px;
+  padding: 1px 5px; margin-left: -5px; transition: color .15s, background .15s; }
+.g-topic:hover, .g-topic:focus-visible { color: var(--text);
+  background: color-mix(in srgb, var(--c) 12%, transparent); }
+.g-topic:hover::after { content: " ↗"; font-size: .85em; color: var(--c); }
+
+/* the row a glance topic points at */
+@keyframes flashrow {
+  0%   { background: color-mix(in srgb, var(--c) 32%, transparent); }
+  100% { background: transparent; }
+}
+.unit tbody tr.flash > td { animation: flashrow 2.2s ease-out both; }
+.unit tbody tr.flash > td:first-child { box-shadow: inset 3px 0 0 var(--c); }
+.g-foot { margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--line); font: 500 .72rem var(--mono);
+  color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.g-foot b { color: var(--text); font-size: .85rem; }
+@keyframes rise { from { opacity: 0; transform: translateY(34px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
+/* ---------------- Booktabs-style tables (shared) ---------------- */
+table { width: 100%; border-collapse: collapse; }
+caption { text-align: left; }
+thead th { font: 500 .68rem var(--mono); text-transform: uppercase; letter-spacing: .12em; color: var(--muted);
+  text-align: left; padding: 9px 12px; border-top: 2px solid var(--rule); border-bottom: 1px solid var(--rule); }
+tbody td { padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tbody tr:last-child td { border-bottom: 2px solid var(--rule); }
+.num { text-align: right; }
+
+/* ---------------- Course at a glance ---------------- */
+#syllabus { margin: 34px 0 8px; }
+.glance caption { font: 700 1.35rem var(--display); padding-bottom: 12px; }
+.glance td:first-child { width: 56px; color: var(--accent); }
+.glance a { color: var(--text); font-weight: 700; text-decoration: none; }
+.glance a:hover { color: var(--accent); text-decoration: underline; }
+.glance td.muted { font-size: .9rem; }
+
+/* ---------------- Toolbar ---------------- */
+.toolbar { position: sticky; top: 0; z-index: 20; margin-top: 26px;
+  background: color-mix(in srgb, var(--bg) 90%, transparent); backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.tools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding-top: 12px; padding-bottom: 12px; }
+input[type=search] { flex: 1 1 240px; padding: 10px 14px; font: inherit; color: var(--text);
+  background: var(--surface); border: 2px solid var(--line); border-radius: 10px; }
+input[type=search]:focus { border-color: var(--accent); outline: none; }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; font: 600 .88rem var(--body);
+  cursor: pointer; color: var(--text); background: var(--surface); border: 2px solid var(--line); border-radius: 10px; }
+.chip .ic { color: var(--c, var(--muted)); }
+.chip:hover { border-color: var(--accent); }
+.chip[aria-pressed=true] { background: var(--neon); border-color: var(--neon); color: var(--ink); box-shadow: 0 0 16px rgba(57,255,136,.4); }
+.chip[aria-pressed=true] .ic { color: var(--ink) !important; }
+.chip.ghost { margin-left: auto; background: transparent; color: var(--muted); }
+
+/* ---------------- Module = table card ---------------- */
+.module { margin: 30px 0; background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+  overflow: hidden; box-shadow: var(--shadow); transition: border-color .25s, box-shadow .25s; }
+.module:hover { border-color: rgba(57,255,136,.35); }
+.mod-head { display: grid; grid-template-columns: auto 1fr auto auto; align-items: center; gap: 18px;
+  padding: 18px 24px; cursor: pointer; list-style: none; border-bottom: 1px solid var(--neon);
+  background: linear-gradient(90deg, rgba(57,255,136,.07), transparent 70%); box-shadow: 0 1px 12px -4px rgba(57,255,136,.45); }
+.mod-head::-webkit-details-marker { display: none; }
+details:not([open]) > .mod-head { border-bottom-color: transparent; box-shadow: none; }
+.mod-num { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 14px;
+  background: var(--ink); color: var(--neon); font: 700 1.5rem var(--mono); border: 1px solid rgba(57,255,136,.5);
+  text-shadow: 0 0 12px rgba(57,255,136,.7); box-shadow: inset 0 0 14px rgba(57,255,136,.15); }
+.mod-titles h2 { margin: 3px 0 0; font: 700 clamp(1.25rem, 2.6vw, 1.6rem)/1.15 var(--display); letter-spacing: -.01em; }
+.mod-titles .kicker { color: var(--accent); }
+.mod-meta { font: 500 .72rem/1.5 var(--mono); color: var(--muted); text-align: right; text-transform: uppercase; letter-spacing: .08em; }
+.chev { width: 11px; height: 11px; border-right: 3px solid var(--accent); border-bottom: 3px solid var(--accent);
+  transform: rotate(45deg); margin: 0 4px 4px; transition: transform .2s; }
+details:not([open]) .chev { transform: rotate(-45deg); margin-bottom: 0; }
+.mod-body { padding: 4px 24px 24px; }
+
+/* ---------------- Unit = subtable ---------------- */
+.unit { margin-top: 26px; table-layout: fixed; }
+.w-type { width: 132px; } .w-meta { width: 30%; } .w-act { width: 150px; }
+.unit caption .cap { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding-bottom: 10px; }
+.unit-no { font: 500 .7rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 11%, transparent); padding: 4px 9px; border-radius: 6px; }
+.unit-title { font: 600 1.12rem/1.25 var(--display); }
+.pills { display: inline-flex; gap: 6px; margin-left: auto; }
+.pill { display: inline-flex; align-items: center; gap: 4px; font: 500 .72rem var(--mono); color: var(--c);
+  background: color-mix(in srgb, var(--c) 11%, transparent); padding: 3px 7px; border-radius: 999px; }
+.pill .ic { width: 12px; height: 12px; }
+
+.unit tbody tr { transition: background .15s; }
+.unit tbody tr:hover { background: color-mix(in srgb, var(--c, var(--accent)) 6%, transparent); }
+.c-meta { color: var(--muted); font-size: .9rem; }
+.c-act { white-space: nowrap; text-align: right; }
+.tag { display: inline-flex; align-items: center; gap: 6px; font: 700 .76rem var(--body); letter-spacing: .02em;
+  color: var(--c); background: color-mix(in srgb, var(--c) 12%, transparent);
+  padding: 4px 10px 4px 8px; border-radius: 999px; }
+.tag .ic { width: 14px; height: 14px; }
+.c-title .t { color: var(--text); font-weight: 600; text-decoration: none; overflow-wrap: anywhere; }
+.c-title a.t:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.sep { margin: 0 7px; opacity: .5; }
+.diff { font-weight: 700; }
+.diff.easy { color: var(--easy); } .diff.medium { color: var(--medium); } .diff.hard { color: var(--hard); }
+.btn { display: inline-block; padding: 5px 13px; font: 600 .82rem var(--body); text-decoration: none; color: var(--accent);
+  border: 2px solid var(--accent); border-radius: 999px; }
+.btn:hover { background: var(--accent); color: var(--ink); box-shadow: 0 0 14px rgba(34,211,238,.5); }
+.btn.ghost { margin-left: 6px; padding: 5px 10px; border-color: var(--line); color: var(--muted); }
+.btn.ghost:hover { border-color: var(--accent); background: transparent; color: var(--accent); }
+.btn.off { border-color: var(--line); color: var(--muted); cursor: default; }
+.btn.off:hover { background: none; color: var(--muted); }
+.empty-row td { color: var(--muted); font-style: italic; text-align: center; padding: 20px 12px; }
+
+/* ---------------- Misc ---------------- */
+.note { padding: 13px 16px; border-radius: 12px; background: var(--surface); border: 1px dashed var(--accent);
+  color: var(--muted); font-size: .92rem; margin-top: 26px; }
+.empty { color: var(--muted); padding: 48px 0; text-align: center; }
+code { background: var(--line); padding: 1px 6px; border-radius: 4px; font: .85em var(--mono); }
+/* References */
+.references { margin-bottom: 28px; padding: 24px 0 0; }
+.references h3 { font: 700 1.1rem/1.2 var(--display); color: var(--accent); margin: 0 0 12px; text-transform: uppercase; letter-spacing: .06em; }
+.references ol { margin: 0; padding-left: 24px; color: var(--muted); line-height: 1.65; font-size: .92rem; }
+.references li + li { margin-top: 6px; }
+.references[hidden] { display: none; }
+
+.footer { margin-top: 64px; padding: 22px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+
+
+/* ---------------- View tabs ---------------- */
+.viewtabs { padding: 30px 0 8px; }
+.view-hint { margin: 22px 0 0; text-align: center; font: 500 .78rem var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.view-hint::before { content: "↑ "; color: var(--neon); }
+.view-hint[hidden] { display: none; }
+.tabcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+@media (max-width: 1000px) and (min-width: 761px) { .tabcards { grid-template-columns: repeat(2, 1fr); } }
+.vt { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 18px 20px 16px; border-radius: 14px;
+  color: var(--text); text-decoration: none; border: 1px solid var(--line);
+  background: linear-gradient(160deg, var(--surface-2), var(--surface) 65%); box-shadow: var(--shadow);
+  animation: rise .7s cubic-bezier(.2,.75,.25,1) both, float 7s ease-in-out infinite;
+  animation-delay: calc(var(--i) * 140ms + 300ms), calc(var(--i) * .7s + 1.3s);
+  transition: border-color .25s, box-shadow .25s, translate .25s, background .25s; }
+.vt::before { content: ""; position: absolute; left: 20px; right: 20px; top: -1px; height: 2px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--c), transparent); }
+.vt:hover, .vt:focus-visible { border-color: var(--c); translate: 0 -6px; box-shadow: 0 0 0 1px var(--c), 0 18px 40px -18px var(--c); }
+.vt-top { display: flex; align-items: center; justify-content: space-between; }
+.vt-ic { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 10px; color: var(--c);
+  background: color-mix(in srgb, var(--c) 12%, transparent); border: 1px solid color-mix(in srgb, var(--c) 40%, transparent); }
+.vt-ic svg { width: 22px; height: 22px; filter: drop-shadow(0 0 6px var(--c)); }
+.vt-here { display: none; font: 700 .62rem var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ink);
+  background: var(--c); padding: 3px 8px; border-radius: 99px; box-shadow: 0 0 12px var(--c); }
+.vt-title { margin-top: 6px; font: 700 1.15rem/1.2 var(--display); }
+.vt-sub { font-size: .88rem; color: var(--muted); line-height: 1.45; }
+.vt-meta { margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--line); font: 500 .7rem var(--mono);
+  letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
+.vt-meta:empty { display: none; }
+.vt[aria-current] { border-color: var(--c); background: linear-gradient(160deg, color-mix(in srgb, var(--c) 12%, var(--surface-2)), var(--surface) 70%);
+  box-shadow: 0 0 0 1px var(--c), 0 0 28px -6px var(--c); }
+.vt[aria-current] .vt-here { display: inline-block; }
+
+/* ---------------- Assignment tracker ---------------- */
+#view-tracker { padding-top: 34px; }
+.tr-card { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: var(--shadow);
+  padding: 26px 28px; }
+.tr-intro h2 { font: 700 clamp(1.5rem, 3.4vw, 2rem)/1.1 var(--display); margin: 8px 0 6px; }
+.tr-intro p:last-child { margin: 0; color: var(--muted); }
+.tr-form { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px; margin-top: 22px; }
+.tr-form label { display: grid; gap: 6px; font: 500 .7rem var(--mono); text-transform: uppercase; letter-spacing: .1em; color: var(--muted); flex: 1 1 220px; }
+.tr-form label[hidden] { display: none; }
+.tr-form input { padding: 11px 14px; font: 600 1.05rem var(--mono); letter-spacing: .04em; color: var(--text); text-transform: uppercase;
+  background: var(--bg); border: 2px solid var(--line); border-radius: 10px; }
+.tr-form input[type=password] { text-transform: none; }
+.tr-form input:focus { border-color: var(--accent); outline: none; }
+.btn-primary { padding: 12px 22px; font: 700 .95rem var(--mono); color: var(--ink); background: var(--neon); border: 2px solid var(--neon);
+  border-radius: 10px; cursor: pointer; box-shadow: 0 0 18px rgba(57,255,136,.35); }
+.btn-primary:hover { background: var(--accent); border-color: var(--accent); box-shadow: 0 0 18px rgba(34,211,238,.45); }
+.tr-msg { margin: 12px 0 0; min-height: 1.4em; font-size: .92rem; color: var(--muted); }
+.tr-msg.err { color: var(--hard); font-weight: 600; }
+#trackerResult .note { margin-top: 22px; }
+.tr-report { margin-top: 22px; }
+.tr-who { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
+.tr-who h3 { font: 700 1.55rem/1.15 var(--display); margin: 6px 0 2px; }
+.tr-who p { margin: 0; }
+.tr-upd { font-size: .85rem; }
+.tr-stats { display: grid; grid-template-columns: repeat(3, 1fr); margin: 22px 0 14px; border-top: 2px solid var(--rule); border-bottom: 1px solid var(--line); }
+.tr-stat { padding: 14px 0 14px 18px; border-left: 1px solid var(--line); }
+.tr-stat:first-child { border-left: 0; padding-left: 0; }
+.tr-stat strong { display: block; font: 700 2rem/1.1 var(--display); color: var(--accent); }
+.tr-stat small { font-size: .55em; color: var(--muted); }
+.tr-stat span { font-size: .88rem; color: var(--muted); }
+.bar { display: block; height: 8px; border-radius: 99px; background: var(--line); overflow: hidden; min-width: 70px; }
+.bar i { display: block; height: 100%; border-radius: inherit; background: var(--t-code); }
+.bar.big { height: 6px; margin-bottom: 18px; }
+.bar.big i { background: var(--neon); }
+.tr-table .num-col { width: 56px; color: var(--accent); }
+.tr-table .tr-title { font-weight: 600; }
+.tr-table .bar-col { width: 22%; }
+.st { display: inline-block; font: 700 .76rem var(--body); padding: 3px 10px; border-radius: 99px; white-space: nowrap; }
+.st.ok { color: var(--easy); background: color-mix(in srgb, var(--easy) 13%, transparent); }
+.st.miss { color: var(--hard); background: color-mix(in srgb, var(--hard) 12%, transparent); }
+.st.wait { color: var(--medium); background: color-mix(in srgb, var(--medium) 14%, transparent); }
+.tr-remarks { margin: 16px 0 0; color: var(--muted); }
+.tr-card .kicker { color: var(--accent); }
+.tr-table td.num { white-space: nowrap; }
+@media (max-width: 760px) {
+  .tr-card { padding: 20px 18px; }
+  .tr-stat strong { font-size: 1.5rem; }
+  #exStats { grid-template-columns: repeat(2, 1fr) !important; }
+  #exStats .tr-stat:nth-child(3) { border-left: 0; padding-left: 0; }
+  #exStats .tr-stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .tr-stat { padding-left: 12px; }
+  .tr-table .bar-col, .tr-table thead th:last-child { display: none; }
+  .tr-table td, .tr-table th { padding-left: 6px; padding-right: 6px; }
+  .tr-table .num-col, .tr-table thead th:first-child { display: none; }
+  .tr-stat span { font-size: .8rem; }
+}
+
+
+/* ---------------- Coding exercises ---------------- */
+#view-exercises > .wrap:first-child { padding-top: 34px; }
+.ex-intro .tr-stats { margin-bottom: 0; border-bottom: 0; }
+.ses-date { grid-auto-flow: row; align-content: center; gap: 2px; line-height: 1; }
+.ses-date b { font: 700 1.55rem/1 var(--display); }
+.ses-date small { font: 500 .6rem/1 var(--mono); letter-spacing: .12em; color: var(--accent); text-shadow: none; }
+.session .mod-head { padding-top: 14px; padding-bottom: 14px; }
+.session .mod-titles h2 { font-size: clamp(1.1rem, 2.3vw, 1.35rem); }
+.session .mod-body .unit { margin-top: 14px; }
+.today { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 99px; font: 700 .62rem var(--mono);
+  letter-spacing: .1em; color: var(--ink); background: var(--neon); vertical-align: 1px; box-shadow: 0 0 10px rgba(57,255,136,.6); }
+.chip .ic { color: var(--c, var(--muted)); }
+.ptag, #exChips .chip .ic { color: color-mix(in srgb, var(--c) 62%, #fff); }
+
+/* ---------------- Small screens ---------------- */
+@media (max-width: 760px) {
+  .toolbar { position: static; }
+  .glance { grid-template-columns: 1fr; gap: 12px; }
+  .g-topics li { font-size: .78rem; }
+  .glance-head span { display: none; }
+  .g-foot { font-size: .62rem; letter-spacing: .03em; }
+  .g-card { padding: 14px; }
+  .g-no { font-size: 1.5rem; }
+  .g-title { font-size: .98rem; }
+  .tabcards { grid-template-columns: 1fr; gap: 12px; }
+  .vt { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; padding: 14px 16px; }
+  .vt-top { grid-row: 1; }
+  .vt-here { position: absolute; top: 12px; right: 14px; }
+  .vt-title { margin: 0; font-size: 1.02rem; }
+  .vt-sub, .vt-meta { display: none; }
+  .stats { grid-template-columns: repeat(3, 1fr); }
+  .stats span:nth-child(4) { border-left: 0; padding-left: 0; }
+  .stats span:nth-child(n+4) { border-top: 1px solid rgba(255,255,255,.12); }
+  .hide-sm { display: none; }
+  .mod-head { grid-template-columns: auto 1fr auto; gap: 14px; padding: 16px; }
+  .mod-meta { display: none; }
+  .mod-num { width: 48px; height: 48px; font-size: 1.3rem; border-radius: 12px; }
+  .mod-body { padding: 0 16px 18px; }
+  .pills { margin-left: 0; width: 100%; }
+  .unit thead { display: none; }
+  .unit, .unit tbody { display: block; }
+  .unit caption { display: block; }
+  .unit colgroup { display: none; }
+  .unit tbody { border-top: 2px solid var(--rule); border-bottom: 2px solid var(--rule); }
+  .unit tbody tr { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: center;
+    padding: 12px 2px; border-bottom: 1px solid var(--line); }
+  .unit tbody tr:last-child { border-bottom: 0; }
+  .unit tbody td { display: block; padding: 0; border: 0 !important; width: auto; }
+  .c-type { grid-column: 1; } .c-title, .c-meta { grid-column: 1; }
+  .c-act { grid-column: 2; grid-row: 1 / span 3; }
+  .empty-row td { grid-column: 1 / -1; }
+  .chip.ghost { margin-left: 0; }
+}
+@media (max-width: 520px) {
+  .btn.ghost { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .chev, .unit tbody tr { transition: none; }
+  .g-slot, .g-card, .vt, .hero h1::after { animation: none; } }
+
+/* ===================== Lab programs ===================== */
+.lab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 16px; }
+.lab-card { position: relative; display: flex; flex-direction: column; gap: 9px; padding: 18px;
+  border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+  background: linear-gradient(160deg, var(--surface-2), var(--surface) 65%);
+  box-shadow: var(--shadow); transition: border-color .22s, box-shadow .22s, translate .22s; }
+.lab-card::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 3px; background: var(--c); }
+.lab-card:hover { border-color: var(--c); translate: 0 -3px; box-shadow: 0 0 0 1px var(--c), 0 16px 34px -20px var(--c); }
+.lab-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.lab-no { font: 700 1.5rem/1 var(--mono); color: var(--c); text-shadow: 0 0 14px var(--c); }
+.lab-title { margin: 0; font: 700 1.04rem/1.3 var(--display); }
+.lab-brief { margin: 0; font-size: .88rem; color: var(--muted); line-height: 1.45; flex: 1; }
+.lab-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding-top: 11px; border-top: 1px dashed var(--line); }
+.lab-unit { font: 500 .7rem var(--mono); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+.lab-acts { display: flex; gap: 7px; }
+
+/* ===================== Question papers ===================== */
+.qp-year + .qp-year { margin-top: 26px; }
+.qp-y { display: flex; align-items: baseline; gap: 12px; margin: 0 0 12px;
+  font: 700 1.25rem var(--display); color: var(--text); }
+.qp-y::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--hot);
+  box-shadow: 0 0 12px var(--hot); flex: none; }
+.qp-y small { font: 500 .7rem var(--mono); color: var(--muted); letter-spacing: .08em; text-transform: uppercase; }
+.qp-rows { display: grid; gap: 8px; }
+.qp-row { display: grid; grid-template-columns: 170px 1fr auto auto; align-items: center; gap: 14px;
+  padding: 13px 16px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface);
+  transition: border-color .2s, background .2s; }
+.qp-row:hover { border-color: var(--hot); background: var(--surface-2); }
+.qp-exam { font: 700 .98rem var(--display); }
+.qp-units { display: flex; flex-wrap: wrap; gap: 5px; }
+.ubadge { font: 500 .68rem var(--mono); color: var(--accent); border: 1px solid var(--line);
+  background: var(--surface-2); border-radius: 99px; padding: 2px 8px; }
+.qp-note { font-size: .84rem; }
+
+/* ===================== Cheat sheet ===================== */
+.cs-card { margin-bottom: 22px; }
+.cs-h { margin: 0 0 4px; font: 700 1.2rem var(--display); color: var(--accent); }
+.cs-h4 { margin: 20px 0 10px; font: 700 .8rem var(--mono); color: var(--muted);
+  letter-spacing: .1em; text-transform: uppercase; }
+.cs-sub { margin: 0 0 16px; color: var(--muted); font-size: .92rem; }
+.cs-cases { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 20px; }
+.cs-case { display: grid; gap: 5px; padding: 13px 14px; border: 1px solid var(--line);
+  border-radius: 10px; background: var(--surface-2); }
+.cs-case-l { font: 700 .72rem var(--mono); color: var(--neon); letter-spacing: .05em; text-transform: uppercase; }
+.cs-when { font-size: .84rem; color: var(--muted); }
+.cs-then { font-size: .92rem; color: var(--text); font-weight: 700; }
+.cs-mini { width: 100%; border-collapse: collapse; }
+.cs-mini th { text-align: left; font: 500 .68rem var(--mono); color: var(--muted);
+  letter-spacing: .1em; text-transform: uppercase; padding: 0 12px 9px 0;
+  border-bottom: 2px solid var(--rule); }
+.cs-mini td { padding: 10px 12px 10px 0; border-bottom: 1px solid var(--line); font-size: .89rem; vertical-align: top; }
+.cs-mini tr:last-child td { border-bottom: 0; }
+.cs-res { color: var(--neon); font-weight: 700; }
+.cs-sym { color: var(--accent); font-weight: 700; font-size: 1rem; }
+.cs-growth { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cs-g { font-size: .84rem; padding: 5px 11px; border-radius: 99px; border: 1px solid var(--line);
+  color: color-mix(in srgb, var(--easy) calc((1 - var(--p)) * 100%), var(--hard));
+  background: color-mix(in srgb, currentColor 10%, transparent); }
+.cs-lt { color: var(--muted); font-family: var(--mono); font-size: .8rem; }
+.cs-table { margin-bottom: 22px; }
+.cs-table .cs-name b { font-weight: 700; display: block; }
+.cs-table .cs-name small { display: block; margin-top: 3px; font-size: .78rem; color: var(--muted); line-height: 1.35; }
+.cs-table .cs-tech { font-size: .84rem; color: var(--c); font-weight: 600; }
+.cs-table .cs-c { font-size: .86rem; white-space: nowrap; }
+.cs-table .cs-c.worst { color: var(--medium); font-weight: 700; }
+.cs-w-tech { width: 16%; }
+.cs-w-c { width: 12%; }
+
+@media (max-width: 860px) {
+  .qp-row { grid-template-columns: 1fr auto; gap: 8px 12px; }
+  .qp-exam { grid-column: 1; }
+  .qp-act { grid-column: 2; grid-row: 1; }
+  .qp-units { grid-column: 1 / -1; }
+  .qp-note { grid-column: 1 / -1; }
+  .cs-table .cs-tech, .cs-table thead th:nth-child(2) { display: none; }
+  .cs-mini th:nth-child(3), .cs-mini td:nth-child(3) { display: none; }
+}
+@media (max-width: 620px) {
+  .lab-grid { grid-template-columns: 1fr; }
+  .cs-table .cs-c:not(.worst), .cs-table thead th:nth-child(3),
+  .cs-table thead th:nth-child(4), .cs-table thead th:nth-child(6) { display: none; }
+  .cs-table thead th:nth-child(5)::after { content: " case"; }
+}
+</style>
+</head>
+<body>
+  <canvas id="astarBg" aria-hidden="true"></canvas>
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-in">
+        <div>
+          <p class="kicker" id="classTag"></p>
+          <h1 id="courseTitle"></h1>
+          <p class="instructor"><span class="avatar" id="avatar"></span><span><small>Instructor</small><span id="instructor"></span></span></p>
+        </div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <a id="syllabusBtn" class="syllabus-btn" href="#" target="_blank" rel="noopener" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><path d="M12 3v12M12 15l-4-4M12 15l4-4"/><path d="M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg>
+        Syllabus
+      </a>
+    </div>
+  </header>
+
+  <section class="glance-wrap" aria-labelledby="glanceTitle">
+    <div class="wrap">
+      <div class="glance-head"><h2 id="glanceTitle">Course at a glance</h2><span id="glanceMeta"></span></div>
+      <div class="glance" id="syllabus"></div>
+    </div>
+  </section>
+
+  <nav class="viewtabs" aria-labelledby="exploreTitle">
+    <div class="wrap">
+      <div class="glance-head"><h2 id="exploreTitle">Explore</h2><span>Pick a section</span></div>
+      <div class="tabcards">
+      <a href="#materials" class="vt" data-view="materials" style="--i:0;--c:var(--neon)">
+        <span class="vt-top"><span class="vt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5c-.8 0-1.5-.7-1.5-1.5z"/><path d="M13 4h5.5c.8 0 1.5.7 1.5 1.5v13c0 .8-.7 1.5-1.5 1.5H13z"/><path d="M7 8h1.5M7 11h1.5M16 8h1.5M16 11h1.5"/></svg></span><span class="vt-here">Viewing</span></span>
+        <span class="vt-title">Course materials</span>
+        <span class="vt-sub">Notes, slides, code, videos and readings, module by module.</span>
+        <span class="vt-meta" id="vtMeta-materials"></span>
+      </a>
+      <a href="#exercises" class="vt" data-view="exercises" style="--i:1;--c:var(--accent)">
+        <span class="vt-top"><span class="vt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span class="vt-here">Viewing</span></span>
+        <span class="vt-title">Coding exercises</span>
+        <span class="vt-sub">LeetCode, Codeforces, HackerRank and GfG problems plus C code from each class.</span>
+        <span class="vt-meta" id="vtMeta-exercises"></span>
+      </a>
+      <a href="#labs" class="vt" data-view="labs" style="--i:2;--c:var(--t-slides)">
+        <span class="vt-top"><span class="vt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6M10 3v6.5L5.2 18a2 2 0 001.7 3h10.2a2 2 0 001.7-3L14 9.5V3"/><path d="M7.5 14h9"/></svg></span><span class="vt-here">Viewing</span></span>
+        <span class="vt-title">Lab programs</span>
+        <span class="vt-sub">The 13 practical programs from the syllabus, with C code for each.</span>
+        <span class="vt-meta" id="vtMeta-labs"></span>
+      </a>
+      <a href="#papers" class="vt" data-view="papers" style="--i:3;--c:var(--hot)">
+        <span class="vt-top"><span class="vt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2h8l5 5v13a1 1 0 01-1 1H6a1 1 0 01-1-1V3a1 1 0 011-1z"/><path d="M14 2v5h5M8.5 12h7M8.5 16h4"/></svg></span><span class="vt-here">Viewing</span></span>
+        <span class="vt-title">Question papers</span>
+        <span class="vt-sub">Previous years' mid and end-semester papers, filtered by unit.</span>
+        <span class="vt-meta" id="vtMeta-papers"></span>
+      </a>
+      <a href="#cheatsheet" class="vt" data-view="cheatsheet" style="--i:4;--c:var(--t-reading)">
+        <span class="vt-top"><span class="vt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 3.5 3.5L21 6"/><path d="M21 11V6h-5"/><path d="M3 21h18"/></svg></span><span class="vt-here">Viewing</span></span>
+        <span class="vt-title">Cheat sheet</span>
+        <span class="vt-sub">Time and space complexity of every algorithm in the course, plus Master theorem.</span>
+        <span class="vt-meta" id="vtMeta-cheatsheet"></span>
+      </a>
+      <a href="#tracker" class="vt" data-view="tracker" style="--i:5;--c:var(--t-video)">
+        <span class="vt-top"><span class="vt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="vt-here">Viewing</span></span>
+        <span class="vt-title">Assignment tracker</span>
+        <span class="vt-sub">Enter your roll number to see your weekly assignment marks.</span>
+        <span class="vt-meta" id="vtMeta-tracker"></span>
+      </a>
+      </div>
+      <p class="view-hint" id="viewHint">Tap a section above to open it.</p>
+    </div>
+  </nav>
+
+  <div id="view-materials" hidden>
+  <div class="wrap">
+      <div id="demoNote" class="note" hidden>
+      Rows marked <b>Soon</b> are placeholders.
+      </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="wrap tools">
+      <input type="search" id="search" placeholder="Search topics, problems, files…" aria-label="Search materials">
+      <div class="chips" id="chips" role="group" aria-label="Filter by type"></div>
+      <button class="chip ghost" id="toggleAll" type="button">Collapse all</button>
+    </div>
+  </div>
+
+  <main class="wrap" id="content"><p class="empty">Loading…</p></main>
+  </div>
+
+  <div id="view-exercises" hidden>
+    <div class="wrap">
+      <div class="tr-card ex-intro">
+        <div class="tr-intro">
+          <p class="kicker">Practice, class by class</p>
+          <h2>Coding exercises</h2>
+          <p>Problems and code from each class session. The newest session is at the top.</p>
+        </div>
+        <div class="tr-stats" id="exStats"></div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="wrap tools">
+        <input type="search" id="exSearch" placeholder="Search problems, topics, code…" aria-label="Search exercises">
+        <div class="chips" id="exChips" role="group" aria-label="Filter by platform"></div>
+        <button class="chip ghost" id="exOrder" type="button">Oldest first</button>
+      </div>
+    </div>
+    <div class="wrap" id="exList"><p class="empty">Loading…</p></div>
+  </div>
+
+  <div id="view-labs" hidden>
+    <div class="wrap">
+      <div class="tr-card ex-intro">
+        <div class="tr-intro">
+          <p class="kicker">Practicals · 25CS207</p>
+          <h2>Lab programs</h2>
+          <p>The practical programs listed in the syllabus. Design the algorithm, analyse its time complexity, then implement it in C.</p>
+        </div>
+        <div class="tr-stats" id="labStats"></div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="wrap tools">
+        <div class="chips" id="labChips" role="group" aria-label="Filter lab programs by unit"></div>
+      </div>
+    </div>
+    <div class="wrap" id="labList"><p class="empty">Loading…</p></div>
+  </div>
+
+  <div id="view-papers" hidden>
+    <div class="wrap">
+      <div class="tr-card ex-intro">
+        <div class="tr-intro">
+          <p class="kicker">Exam preparation</p>
+          <h2>Question papers</h2>
+          <p>Mid and end-semester papers from previous years. Filter by unit to find questions on one topic.</p>
+        </div>
+        <div class="tr-stats" id="qpStats"></div>
+      </div>
+    </div>
+    <div class="toolbar">
+      <div class="wrap tools">
+        <div class="chips" id="qpChips" role="group" aria-label="Filter question papers by unit"></div>
+      </div>
+    </div>
+    <div class="wrap" id="qpList"><p class="empty">Loading…</p></div>
+  </div>
+
+  <div id="view-cheatsheet" hidden>
+    <div class="wrap">
+      <div class="tr-card ex-intro">
+        <div class="tr-intro">
+          <p class="kicker">Quick reference</p>
+          <h2>Complexity cheat sheet</h2>
+          <p>Every algorithm in the course with its time and space complexity, the Master theorem, and what the asymptotic symbols mean.</p>
+        </div>
+        <div class="tr-stats" id="csStats"></div>
+      </div>
+    </div>
+    <div class="wrap" id="csList"><p class="empty">Loading…</p></div>
+  </div>
+
+  <section id="view-tracker" class="wrap" hidden>
+    <div class="tr-card">
+      <div class="tr-intro">
+        <p class="kicker">Weekly assignments</p>
+        <h2>Assignment tracker</h2>
+        <p>Enter your roll number to see which assignments you've completed and the marks for each.</p>
+      </div>
+      <form id="trackerForm" class="tr-form" novalidate>
+        <label>Roll number
+          <input id="roll" name="roll" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. 23CS1042">
+        </label>
+        <button class="btn-primary" type="button" id="trackerGo">Check progress</button>
+      </form>
+      <p id="trackerMsg" class="tr-msg" role="status" aria-live="polite"></p>
+    </div>
+    <div id="trackerResult"></div>
+  </section>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div id="references" class="references" hidden></div>
+      <p id="footer"></p>
+    </div>
+  </footer>
+
+  <script>
+/* ===== Edit this file for course settings. No API keys needed. ===== */
+const CONFIG = {
+  courseTitle: "Design and Analysis of Algorithms",
+  classTag:    "25CS207 · II-II (2nd Year, 2nd Semester) · Winter 2026-27",
+  instructor:  "Kousik Samanta",
+
+  // Where the materials come from:
+  //  - Leave scriptUrl empty to use js/content.js (type your modules, units and links there).
+  //  - Or paste your Google Apps Script web app URL to load the Drive folder
+  //    (Module folders > Unit folders > files + links.txt). See README.md.
+  
+  scriptUrl:   "https://script.google.com/macros/s/AKfycbyQwB3Bd9BSuj1bcUGzMCVmea4TApwO9qnb_kmVjI4zFtKWIRGkdWjQQHNr1BPUuxUl/exec",
+
+  // Assignment tracker: the Apps Script web app URL that reads your marks sheets.
+  // It can be the same deployment as scriptUrl (set MARK_SHEETS in Code.gs).
+  // Leave empty to show sample data.
+  trackerUrl:  "https://script.google.com/macros/s/AKfycbyQwB3Bd9BSuj1bcUGzMCVmea4TApwO9qnb_kmVjI4zFtKWIRGkdWjQQHNr1BPUuxUl/exec",
+
+  // Syllabus PDF download link (Google Drive "anyone with link" sharing URL).
+  // The syllabus file should be in the same Drive folder. Paste the direct link here.
+  syllabusUrl: "https://drive.google.com/uc?export=download&id=1kWv9xy1eu5xS-rJ9yWA2rES9Rtvi0O7K",
+  // Reference books shown at the bottom of the page.
+  books: [
+    "Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein, \"Introduction to Algorithms\", 3rd Edition, MIT Press, 2009.",
+    "Ellis Horowitz and Sartaj Sahni, \"Fundamentals of Computer Algorithms\", 1st Edition, Computer Science Press, 1978 (Galgotia Publications, Indian reprint)."
+  ]
+};
+
+</script>
+  <script>
+/* =====================================================================
+   COURSE CONTENT  (used when CONFIG.scriptUrl is empty)
+
+   One entry per MODULE, each with its UNITS, each with its ITEMS.
+   An item needs a title and a url. Everything else is optional:
+
+     { title: "Lecture 3 Notes", url: "https://drive.google.com/..." }
+     { type: "video", title: "Lecture 4 recording", url: "https://youtu.be/...", note: "48 min" }
+
+   type is worked out from the link if you leave it out
+   (YouTube = video, LeetCode/GfG problems = practice, .pdf = notes, GitHub = code ...).
+   You can always set it yourself: notes, slides, code, video, practice, reading, link.
+   note shows in the Details column.
+   Practice problems (LeetCode, Codeforces, GfG ...) go in js/exercises.js instead,
+   so they appear in the Coding exercises tab, organised by class session.
+
+   The entries below are SAMPLES. Links marked "#" are placeholders.
+   ===================================================================== */
+const CONTENT = [
+  /* ============ MODULE 1 : UNIT 1 ============ */
+  {
+    title: "Module 1 – Introduction, Divide & Conquer and Greedy",
+    units: [
+      {
+        title: "Unit 1 – Foundations of Algorithm Analysis",
+        items: [
+          { type: "slides", title: "Pseudocode & expressing algorithms", url: "https://drive.google.com/file/d/1QcP8SiNUXGEhFMTf--kXx8bqAujCdsyJ/view?usp=drive_link" },
+          { type: "slides", title: "Performance analysis – space & time complexity", url: "#" },
+          { type: "slides", title: "Asymptotic notations – Big-O, Ω, Θ", url: "#" },
+          { type: "slides", title: "Randomized algorithms", url: "#" },
+          { type: "slides", title: "Substitution method", url: "#" },
+          { type: "slides", title: "Recurrence tree method", url: "#" },
+          { type: "slides", title: "Master's theorem", url: "#" },
+          { type: "slides", title: "Disjoint sets", url: "#" }
+        ]
+      },
+      /* ============ MODULE 1 : UNIT 2 ============ */
+      {
+        title: "Unit 2 – Divide & Conquer and Greedy",
+        items: [
+          { type: "slides", title: "Divide and conquer – Introduction", url: "#" },
+          { type: "slides", title: "Binary search", url: "#" },
+          { type: "slides", title: "Merge sort", url: "#" },
+          { type: "slides", title: "Quick sort", url: "#" },
+          { type: "slides", title: "Strassen's matrix multiplication", url: "#" },
+          { type: "slides", title: "Greedy method – General approach", url: "#" },
+          { type: "slides", title: "Job sequencing with deadlines", url: "#" },
+          { type: "slides", title: "Fractional knapsack", url: "#" },
+          { type: "slides", title: "Minimum spanning tree", url: "#" }
+        ]
+      }
+    ]
+  },
+  /* ============ MODULE 2 : UNIT 1 ============ */
+  {
+    title: "Module 2 – DP, Backtracking & Branch and Bound",
+    units: [
+      {
+        title: "Unit 1 – Dynamic Programming",
+        items: [
+          { type: "slides", title: "Dynamic programming – General method", url: "#" },
+          { type: "slides", title: "Optimal binary search trees", url: "#" },
+          { type: "slides", title: "Matrix chain multiplication", url: "#" },
+          { type: "slides", title: "0/1 Knapsack", url: "#" },
+          { type: "slides", title: "Reliability design", url: "#" },
+          { type: "slides", title: "All pairs shortest path (Floyd-Warshall)", url: "#" },
+          { type: "slides", title: "Travelling salesman problem", url: "#" },
+          { type: "slides", title: "Longest common subsequence", url: "#" }
+        ]
+      },
+      /* ============ MODULE 2 : UNIT 2 ============ */
+      {
+        title: "Unit 2 – Backtracking",
+        items: [
+          { type: "slides", title: "Backtracking – General method", url: "#" },
+          { type: "slides", title: "N-Queens problem", url: "#" },
+          { type: "slides", title: "Sum of subsets", url: "#" },
+          { type: "slides", title: "Graph colouring", url: "#" },
+          { type: "slides", title: "Hamiltonian cycle", url: "#" }
+        ]
+      },
+      /* ============ MODULE 2 : UNIT 3 ============ */
+      {
+        title: "Unit 3 – Branch & Bound and NP-Completeness",
+        items: [
+          { type: "slides", title: "Branch and Bound – Introduction", url: "#" },
+          { type: "slides", title: "Branch and Bound for Travelling Salesperson", url: "#" },
+          { type: "slides", title: "0/1 Knapsack by Branch and Bound", url: "#" },
+          { type: "slides", title: "Basic concepts – Classes P and NP", url: "#" },
+          { type: "slides", title: "Non-deterministic algorithms", url: "#" },
+          { type: "slides", title: "Classes NP-Hard and NP-Complete", url: "#" },
+          { type: "slides", title: "NP-Hard problems – Catalogue & reductions", url: "#" },
+          { type: "slides", title: "The Clique decision problem", url: "#" },
+          { type: "slides", title: "Cook's theorem – SAT is NP-Complete", url: "#" }
+        ]
+      }
+    ]
+  }
+];
+
+</script>
+  <script>
+/* =====================================================================
+   CODING EXERCISES  (the "Coding exercises" tab; used when CONFIG.scriptUrl is empty)
+
+   One entry per CLASS SESSION. Add a new one after each class:
+
+     {
+       date: "2026-12-14",                 // YYYY-MM-DD (shows as Mon, 14 Dec 2026)
+       title: "Merge sort & inversions",   // topic of the session
+       items: [
+         { title: "Sort an Array", url: "https://leetcode.com/problems/sort-an-array/", note: "Medium" },
+         { title: "merge_sort.c", url: "https://drive.google.com/file/d/.../view", type: "code" }
+       ]
+     }
+
+   Problem links are recognised automatically (LeetCode, Codeforces, HackerRank,
+   GeeksforGeeks, CodeChef ...). For your own code files, add type: "code".
+   note shows next to the problem; Easy / Medium / Hard get coloured.
+   Sessions are numbered by date; the newest shows first on the site.
+
+   The entries below are SAMPLES. Links marked "#" are placeholders.
+   ===================================================================== */
+const EXERCISES = [
+  {
+    date: "2026-12-01", title: "Warm-up: loops, arrays and input in C",
+    items: [
+      { title: "Watermelon", url: "https://codeforces.com/problemset/problem/4/A", note: "Rating 800" },
+      { title: "Theatre Square", url: "https://codeforces.com/problemset/problem/1/A", note: "Rating 1000" },
+      { title: "Solve Me First", url: "https://www.hackerrank.com/challenges/solve-me-first/problem", note: "Easy" },
+      { type: "code", title: "fast_io_template.c", url: "#", note: "scanf/printf template" }
+    ]
+  },
+  {
+    date: "2026-12-03", title: "Recurrences and fast exponentiation",
+    items: [
+      { title: "Pow(x, n)", url: "https://leetcode.com/problems/powx-n/", note: "Medium" },
+      { type: "code", title: "power_recursive.c", url: "#" },
+      { type: "code", title: "power_iterative.c", url: "#" }
+    ]
+  },
+  {
+    date: "2026-12-05", title: "Insertion sort and merge sort",
+    items: [
+      { title: "Insertion Sort - Part 1", url: "https://www.hackerrank.com/challenges/insertionsort1/problem", note: "Easy" },
+      { title: "Sort an Array", url: "https://leetcode.com/problems/sort-an-array/", note: "Medium" },
+      { title: "Reverse Pairs", url: "https://leetcode.com/problems/reverse-pairs/", note: "Hard" },
+      { type: "code", title: "merge_sort.c", url: "#", note: "Done in class" }
+    ]
+  },
+  {
+    date: "2026-12-08", title: "Quick sort and selection",
+    items: [
+      { title: "Kth Largest Element in an Array", url: "https://leetcode.com/problems/kth-largest-element-in-an-array/", note: "Medium" },
+      { type: "code", title: "quick_sort_lomuto.c", url: "#" },
+      { type: "code", title: "quickselect.c", url: "#" }
+    ]
+  },
+  {
+    date: "2026-12-10", title: "Binary search on arrays and answers",
+    items: [
+      { title: "Binary Search", url: "https://leetcode.com/problems/binary-search/", note: "Easy" },
+      { title: "Search in Rotated Sorted Array", url: "https://leetcode.com/problems/search-in-rotated-sorted-array/", note: "Medium" },
+      { title: "Koko Eating Bananas", url: "https://leetcode.com/problems/koko-eating-bananas/", note: "Medium" },
+      { type: "code", title: "binary_search_variants.c", url: "#" }
+    ]
+  },
+  {
+    date: "2026-12-14", title: "Greedy: interval scheduling",
+    items: [
+      { title: "Non-overlapping Intervals", url: "https://leetcode.com/problems/non-overlapping-intervals/", note: "Medium" },
+      { title: "Minimum Number of Arrows to Burst Balloons", url: "https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/", note: "Medium" },
+      { title: "Jump Game", url: "https://leetcode.com/problems/jump-game/", note: "Medium" },
+      { type: "code", title: "activity_selection.c", url: "#" }
+    ]
+  }
+];
+
+</script>
+  <script>
+/* =====================================================================
+   LAB PROGRAMS  (the PRACTICES list from the 25CS207 syllabus)
+
+   One entry per program:
+     no        running number shown on the card
+     title     what the student has to build
+     unit      "1.1" | "1.2" | "2.1" | "2.2" | "2.3"  - used by the unit filter
+     technique Divide & Conquer | Greedy | Dynamic Programming | Backtracking | Branch & Bound
+     brief     one line on what to hand in
+     url       your starter / solution C file ("#" shows Soon)
+     input     optional sample input file
+   ===================================================================== */
+const LAB_PROGRAMS = [
+  /* ---------- Module 1 ---------- */
+  {
+    no: 1, unit: "1.2", technique: "Divide & Conquer",
+    title: "Quick sort and Merge sort — time vs n",
+    brief: "Sort n elements with both methods, time them for several n, plot time against n.",
+    url: "#"
+  },
+  {
+    no: 2, unit: "1.2", technique: "Divide & Conquer",
+    title: "Linear search and Binary search — time vs n",
+    brief: "Search with both methods, time them for several n, plot time against number of elements.",
+    url: "#"
+  },
+  {
+    no: 3, unit: "1.2", technique: "Divide & Conquer",
+    title: "Matrix multiplication — ordinary and Strassen's",
+    brief: "Multiply two square matrices the usual way, then by Strassen's method, and compare.",
+    url: "#"
+  },
+  {
+    no: 4, unit: "1.2", technique: "Greedy",
+    title: "Job sequencing with deadlines",
+    brief: "Design the algorithm, analyse its time complexity, then implement it.",
+    url: "#"
+  },
+  {
+    no: 5, unit: "1.2", technique: "Greedy",
+    title: "Fractional knapsack",
+    brief: "Design the algorithm, analyse its time complexity, then implement it.",
+    url: "#"
+  },
+  {
+    no: 6, unit: "1.2", technique: "Greedy",
+    title: "Minimum spanning tree and its cost",
+    brief: "For an undirected graph. Analyse the time complexity and implement it.",
+    url: "#"
+  },
+
+  /* ---------- Module 2 ---------- */
+  {
+    no: 7, unit: "2.1", technique: "Dynamic Programming",
+    title: "All pairs shortest path",
+    brief: "Dynamic programming approach. Analyse the time complexity and implement it.",
+    url: "#"
+  },
+  {
+    no: 8, unit: "2.1", technique: "Dynamic Programming",
+    title: "Optimal binary search tree and its cost",
+    brief: "Dynamic programming approach. Analyse the time complexity and implement it.",
+    url: "#"
+  },
+  {
+    no: 9, unit: "2.1", technique: "Dynamic Programming",
+    title: "Optimal order of matrix chain multiplication",
+    brief: "Find the order and its cost. Analyse the time complexity and implement it.",
+    url: "#"
+  },
+  {
+    no: 10, unit: "2.1", technique: "Dynamic Programming",
+    title: "Travelling salesperson — optimal route and cost",
+    brief: "Dynamic programming approach. Analyse the time complexity and implement it.",
+    url: "#"
+  },
+  {
+    no: 11, unit: "2.2", technique: "Backtracking",
+    title: "N-Queens problem",
+    brief: "Backtracking approach. Analyse the time complexity and implement it.",
+    url: "#"
+  },
+  {
+    no: 12, unit: "2.2", technique: "Backtracking",
+    title: "Sum of subsets",
+    brief: "Backtracking approach. Analyse the time complexity and implement it.",
+    url: "#"
+  },
+  {
+    no: 13, unit: "2.3", technique: "Branch & Bound",
+    title: "0/1 Knapsack by Branch and Bound",
+    brief: "Analyse the time complexity and implement it.",
+    url: "#"
+  }
+];
+
+</script>
+  <script>
+/* =====================================================================
+   QUESTION PAPERS
+
+   One entry per paper:
+     year    "2024-25"           - papers are grouped by this, newest first
+     exam    "Mid-1" | "Mid-2" | "End Sem" | "Supplementary" | anything you like
+     units   ["1.1", "1.2"]      - which units it covers; drives the unit filter
+     url     link to the PDF ("#" shows Soon)
+     note    optional, e.g. "with solutions" or "60 marks"
+
+   Unit codes: 1.1 Introduction · 1.2 D&C and Greedy · 2.1 Dynamic Programming
+               2.2 Backtracking · 2.3 Branch & Bound and NP-Completeness
+
+   The entries below are SAMPLES showing the usual exam pattern. Replace the
+   "#" links with your own files, or load them from Drive (see README).
+   ===================================================================== */
+const QPAPERS = [
+  { year: "2025-26", exam: "Mid-1",    units: ["1.1", "1.2"],                      url: "#" },
+  { year: "2025-26", exam: "Mid-2",    units: ["2.1", "2.2", "2.3"],               url: "#" },
+  { year: "2025-26", exam: "End Sem",  units: ["1.1", "1.2", "2.1", "2.2", "2.3"], url: "#" },
+
+  { year: "2024-25", exam: "Mid-1",    units: ["1.1", "1.2"],                      url: "#" },
+  { year: "2024-25", exam: "Mid-2",    units: ["2.1", "2.2", "2.3"],               url: "#" },
+  { year: "2024-25", exam: "End Sem",  units: ["1.1", "1.2", "2.1", "2.2", "2.3"], url: "#" },
+  { year: "2024-25", exam: "Supplementary", units: ["1.1", "1.2", "2.1", "2.2", "2.3"], url: "#" },
+
+  { year: "2023-24", exam: "Mid-1",    units: ["1.1", "1.2"],                      url: "#" },
+  { year: "2023-24", exam: "Mid-2",    units: ["2.1", "2.2", "2.3"],               url: "#" },
+  { year: "2023-24", exam: "End Sem",  units: ["1.1", "1.2", "2.1", "2.2", "2.3"], url: "#" }
+];
+
+/* Unit names for the filter chips and the badges on each paper. */
+const UNIT_NAMES = {
+  "1.1": "Introduction",
+  "1.2": "D&C and Greedy",
+  "2.1": "Dynamic Programming",
+  "2.2": "Backtracking",
+  "2.3": "Branch & Bound, NP"
+};
+
+</script>
+  <script>
+/* =====================================================================
+   COMPLEXITY CHEAT SHEET
+
+   Real reference content, not placeholders - this tab is useful from day one.
+   Figures follow Horowitz-Sahni and CLRS for the algorithms in 25CS207.
+   n = input size, V = vertices, E = edges, W = knapsack capacity.
+   ===================================================================== */
+const CHEAT_GROUPS = [
+  {
+    title: "Searching and sorting",
+    unit: "1.2",
+    rows: [
+      { name: "Linear search",        tech: "Brute force",      best: "O(1)",        avg: "O(n)",         worst: "O(n)",        space: "O(1)",      note: "Works on unsorted data" },
+      { name: "Binary search",        tech: "Divide & Conquer", best: "O(1)",        avg: "O(log n)",     worst: "O(log n)",    space: "O(1)",      note: "Needs sorted input; O(log n) stack if recursive" },
+      { name: "Merge sort",           tech: "Divide & Conquer", best: "O(n log n)",  avg: "O(n log n)",   worst: "O(n log n)",  space: "O(n)",      note: "Stable; worst case guaranteed" },
+      { name: "Quick sort",           tech: "Divide & Conquer", best: "O(n log n)",  avg: "O(n log n)",   worst: "O(n²)",       space: "O(log n)",  note: "Worst case on already-sorted input with poor pivot" },
+      { name: "Strassen's matrix multiplication", tech: "Divide & Conquer", best: "O(n^2.81)", avg: "O(n^2.81)", worst: "O(n^2.81)", space: "O(n²)", note: "n^log₂7 ≈ n^2.807, beats the ordinary O(n³)" }
+    ]
+  },
+  {
+    title: "Greedy method",
+    unit: "1.2",
+    rows: [
+      { name: "Job sequencing with deadlines", tech: "Greedy", best: "O(n log n)", avg: "O(n²)",       worst: "O(n²)",       space: "O(n)", note: "O(n log n) using disjoint sets" },
+      { name: "Fractional knapsack",           tech: "Greedy", best: "O(n log n)", avg: "O(n log n)",  worst: "O(n log n)",  space: "O(1)", note: "Cost is the sort by value/weight ratio" },
+      { name: "Prim's MST",                    tech: "Greedy", best: "O(E log V)", avg: "O(V²)",       worst: "O(V²)",       space: "O(V)", note: "O(V²) with a matrix, O(E log V) with a heap" },
+      { name: "Kruskal's MST",                 tech: "Greedy", best: "O(E log E)", avg: "O(E log E)",  worst: "O(E log E)",  space: "O(V)", note: "Sort edges, then union-find" }
+    ]
+  },
+  {
+    title: "Dynamic programming",
+    unit: "2.1",
+    rows: [
+      { name: "Optimal binary search tree",  tech: "DP", best: "O(n³)",      avg: "O(n³)",      worst: "O(n³)",      space: "O(n²)",    note: "O(n²) with Knuth's optimisation" },
+      { name: "Matrix chain multiplication", tech: "DP", best: "O(n³)",      avg: "O(n³)",      worst: "O(n³)",      space: "O(n²)",    note: "n = number of matrices" },
+      { name: "0/1 Knapsack",                tech: "DP", best: "O(nW)",      avg: "O(nW)",      worst: "O(nW)",      space: "O(nW)",    note: "Pseudo-polynomial; O(W) space if rolled" },
+      { name: "All pairs shortest path",     tech: "DP", best: "O(V³)",      avg: "O(V³)",      worst: "O(V³)",      space: "O(V²)",    note: "Floyd-Warshall; handles negative edges, no negative cycles" },
+      { name: "Travelling salesperson",      tech: "DP", best: "O(n²·2ⁿ)",   avg: "O(n²·2ⁿ)",   worst: "O(n²·2ⁿ)",   space: "O(n·2ⁿ)",  note: "Held-Karp; far better than O(n!) brute force" },
+      { name: "Longest common subsequence",  tech: "DP", best: "O(mn)",      avg: "O(mn)",      worst: "O(mn)",      space: "O(mn)",    note: "m, n are the two string lengths" },
+      { name: "Reliability design",          tech: "DP", best: "O(n·c)",     avg: "O(n·c)",     worst: "O(n·c)",     space: "O(c)",     note: "c = cost budget" }
+    ]
+  },
+  {
+    title: "Backtracking",
+    unit: "2.2",
+    rows: [
+      { name: "N-Queens",        tech: "Backtracking", best: "—", avg: "—", worst: "O(n!)",      space: "O(n)",  note: "Pruning cuts this far below n! in practice" },
+      { name: "Sum of subsets",  tech: "Backtracking", best: "—", avg: "—", worst: "O(2ⁿ)",      space: "O(n)",  note: "State space tree of all subsets" },
+      { name: "Graph colouring", tech: "Backtracking", best: "—", avg: "—", worst: "O(mⁿ·n)",    space: "O(n)",  note: "m = number of colours" },
+      { name: "Hamiltonian cycle", tech: "Backtracking", best: "—", avg: "—", worst: "O(n!)",    space: "O(n)",  note: "Tries every vertex ordering" }
+    ]
+  },
+  {
+    title: "Branch and bound",
+    unit: "2.3",
+    rows: [
+      { name: "Travelling salesperson (B&B)", tech: "Branch & Bound", best: "—", avg: "—", worst: "O(n²·2ⁿ)", space: "O(2ⁿ)", note: "Reduced cost matrix gives the bound" },
+      { name: "0/1 Knapsack (LC B&B)",        tech: "Branch & Bound", best: "—", avg: "—", worst: "O(2ⁿ)",    space: "O(2ⁿ)", note: "Bound from the fractional (greedy) solution" }
+    ]
+  },
+  {
+    title: "Disjoint sets",
+    unit: "1.1",
+    rows: [
+      { name: "Find (no optimisation)",            tech: "Disjoint sets", best: "O(1)", avg: "O(n)",    worst: "O(n)",    space: "O(n)", note: "Degenerate tree" },
+      { name: "Union by rank + path compression",  tech: "Disjoint sets", best: "O(1)", avg: "O(α(n))", worst: "O(α(n))", space: "O(n)", note: "α is the inverse Ackermann function — under 5 for any real n" }
+    ]
+  }
+];
+
+/* Recurrences solved by the Master theorem: T(n) = aT(n/b) + f(n) */
+const MASTER_CASES = [
+  { when: "f(n) = O(n^(log_b a − ε))",  then: "T(n) = Θ(n^log_b a)",      label: "Case 1 — leaves dominate" },
+  { when: "f(n) = Θ(n^log_b a)",        then: "T(n) = Θ(n^log_b a · log n)", label: "Case 2 — balanced" },
+  { when: "f(n) = Ω(n^(log_b a + ε))",  then: "T(n) = Θ(f(n))",           label: "Case 3 — root dominates (needs a·f(n/b) ≤ c·f(n))" }
+];
+
+const MASTER_EXAMPLES = [
+  { rec: "T(n) = 2T(n/2) + n",      res: "Θ(n log n)", note: "Merge sort — case 2" },
+  { rec: "T(n) = 2T(n/2) + 1",      res: "Θ(n)",       note: "Binary tree traversal — case 1" },
+  { rec: "T(n) = T(n/2) + 1",       res: "Θ(log n)",   note: "Binary search — case 2" },
+  { rec: "T(n) = 7T(n/2) + n²",     res: "Θ(n^2.81)",  note: "Strassen's — case 1" },
+  { rec: "T(n) = 9T(n/3) + n",      res: "Θ(n²)",      note: "Case 1" },
+  { rec: "T(n) = 3T(n/4) + n log n", res: "Θ(n log n)", note: "Case 3" }
+];
+
+/* Asymptotic notation, in one line each */
+const NOTATIONS = [
+  { sym: "O(g)",  name: "Big oh",     mean: "Upper bound. f(n) ≤ c·g(n) for all n ≥ n₀.",                 use: "Worst case — \"no slower than\"" },
+  { sym: "Ω(g)",  name: "Omega",      mean: "Lower bound. f(n) ≥ c·g(n) for all n ≥ n₀.",                 use: "Best case — \"no faster than\"" },
+  { sym: "Θ(g)",  name: "Theta",      mean: "Tight bound. c₁·g(n) ≤ f(n) ≤ c₂·g(n) for all n ≥ n₀.",      use: "When upper and lower bounds match" },
+  { sym: "o(g)",  name: "Little oh",  mean: "Strict upper bound. f(n) < c·g(n) for every c > 0.",         use: "Grows strictly slower" }
+];
+
+/* Growth rate ladder, slowest to fastest */
+const GROWTH = ["O(1)", "O(log n)", "O(n)", "O(n log n)", "O(n²)", "O(n³)", "O(2ⁿ)", "O(n!)"];
+
+</script>
+  <script>
+/* ===================== Resource types ===================== */
+const TYPES = {
+  notes:    { label: "Notes",    plural: "notes",       icon: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7M9 8h3"/>' },
+  slides:   { label: "Slides",   plural: "slide decks", icon: '<rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M12 16v4M8 20h8"/>' },
+  code:     { label: "Code",     plural: "code files",  icon: '<path d="M9 8l-4 4 4 4M15 8l4 4-4 4"/>' },
+  video:    { label: "Video",    plural: "videos",      icon: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z" fill="currentColor"/>' },
+  practice: { label: "Practice", plural: "problems",    icon: '<rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 12l3 3 5-6"/>' },
+  reading:  { label: "Reading",  plural: "readings",    icon: '<path d="M3 5.5c3-1 6-1 9 1 3-2 6-2 9-1V19c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6.5V20"/>' },
+  link:     { label: "Link",     plural: "links",       icon: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>' }
+};
+const ORDER = Object.keys(TYPES);
+const ico = t => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TYPES[t].icon}</svg>`;
+
+/* Recognised sites: [pattern, display name, type] (type null = decide elsewhere) */
+const PLATFORMS = [
+  [/leetcode\.(com|cn)/, "LeetCode", "practice"],
+  [/(practice\.geeksforgeeks\.org|geeksforgeeks\.org\/problems)/, "GeeksforGeeks", "practice"],
+  [/geeksforgeeks\.org/, "GeeksforGeeks", "reading"],
+  [/codeforces\.com/, "Codeforces", "practice"],
+  [/hackerrank\.com/, "HackerRank", "practice"],
+  [/codechef\.com/, "CodeChef", "practice"],
+  [/hackerearth\.com/, "HackerEarth", "practice"],
+  [/spoj\.com/, "SPOJ", "practice"],
+  [/atcoder\.jp/, "AtCoder", "practice"],
+  [/cses\.fi/, "CSES", "practice"],
+  [/interviewbit\.com/, "InterviewBit", "practice"],
+  [/(naukri\.com\/code360|codingninjas\.com)/, "Code360", "practice"],
+  [/(youtube\.com|youtu\.be)/, "YouTube", "video"],
+  [/vimeo\.com/, "Vimeo", "video"],
+  [/nptel\.ac\.in/, "NPTEL", "video"],
+  [/(github\.com|gist\.github)/, "GitHub", "code"],
+  [/colab\.research\.google\.com/, "Colab", "code"],
+  [/replit\.com/, "Replit", "code"],
+  [/docs\.google\.com\/presentation/, "Google Slides", "slides"],
+  [/docs\.google\.com\/document/, "Google Docs", "notes"],
+  [/drive\.google\.com/, "Google Drive", null],
+  [/cp-algorithms\.com/, "cp-algorithms", "reading"],
+  [/visualgo\.net/, "VisuAlgo", "reading"],
+  [/wikipedia\.org/, "Wikipedia", "reading"],
+  [/medium\.com/, "Medium", "reading"],
+  [/dev\.to/, "DEV", "reading"],
+  [/hashnode\./, "Hashnode", "reading"],
+  [/substack\.com/, "Substack", "reading"],
+  [/(blogspot\.|wordpress\.|\/blog)/, null, "reading"]
+];
+const CODE_EXT = ["py","js","ts","java","c","cpp","cc","h","hpp","cs","go","rs","php","rb","sql","sh","ipynb","json","m","r","kt","swift","scala","hs"];
+
+function platformOf(url) {
+  let host = "";
+  try { host = new URL(url).hostname.replace(/^www\./, ""); } catch { return { name: "", type: null }; }
+  for (const [re, name, type] of PLATFORMS) if (re.test(url)) return { name: name || host, type };
+  return { name: host, type: null };
+}
+function typeFromName(name, mime = "") {
+  const ext = (String(name).split(/[?#]/)[0].split(".").pop() || "").toLowerCase();
+  if (ext === "pdf" || mime === "application/pdf")              // PDFs are slides unless the name says notes
+    return /note|handout|cheat|summary/i.test(String(name)) ? "notes" : "slides";
+  if (["ppt","pptx","key","odp"].includes(ext) || mime.includes("presentation")) return "slides";
+  if (CODE_EXT.includes(ext) || mime.startsWith("text/x-")) return "code";
+  if (["doc","docx","txt","md","odt","rtf"].includes(ext) || mime.includes("document")) return "notes";
+  if (["mp4","mkv","webm","mov","avi"].includes(ext) || mime.startsWith("video/")) return "video";
+  return null;
+}
+/* "https://leetcode.com/problems/two-sum/" -> "Two Sum" */
+function titleFromUrl(url) {
+  const cf = String(url).match(/codeforces\.com\/(?:problemset\/problem|contest|gym)\/(\d+)\/(?:problem\/)?([A-Z]\d?)/i);
+  if (cf) return `Problem ${cf[1]}${cf[2].toUpperCase()}`;
+  try {
+    const seg = new URL(url).pathname.split("/").filter(x => x && !/^(problems?|description|submissions|editorial|challenges|en|dsa|\d+)$/i.test(x)).pop() || new URL(url).hostname;
+    return decodeURIComponent(seg).replace(/\.\w+$/, "").replace(/[-_]?\d{3,}$/, "").replace(/[-_]+/g, " ").replace(/\b\w/g, c => c.toUpperCase());
+  } catch { return url; }
+}
+
+/* ===================== Helpers ===================== */
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmtSize = b => !b ? "" : b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB";
+const fmtDate = d => d ? new Date(d).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : "";
+const pad = n => String(n).padStart(2, "0");
+
+/* "Module 2 – Divide and Conquer" -> { no: "2", title: "Divide and Conquer" } */
+function splitTitle(s) {
+  const m = String(s).match(/^\s*(?:module|mod|unit|chapter|ch|week|lecture|session|class|day|lab|m|u)?\s*(\d+(?:\.\d+)*)\s*[-–—:.)|]*\s+(.+)$/i);
+  return m ? { no: m[1], title: m[2] } : { no: null, title: String(s) };
+}
+
+/* ===================== Normalise data ===================== */
+function normItem(raw) {
+  if (raw.kind === "file") {                       // a file from Google Drive
+    const native = String(raw.mimeType).startsWith("application/vnd.google-apps");
+    const type = TYPES[raw.type] ? raw.type : (typeFromName(raw.name, raw.mimeType) || "link");
+    const ext = native ? (raw.mimeType.includes("presentation") ? "Google Slides" : raw.mimeType.includes("document") ? "Google Docs" : "")
+                       : (raw.name.match(/\.([a-z0-9]{1,5})$/i) || [])[1]?.toUpperCase();
+    return {
+      type,
+      title: type === "code" ? raw.name : raw.name.replace(/\.[a-z0-9]{1,5}$/i, ""),
+      url: raw.url || `https://drive.google.com/file/d/${raw.id}/view`,
+      download: native ? "" : `https://drive.google.com/uc?export=download&id=${raw.id}`,
+      meta: [ext, fmtSize(+raw.size), fmtDate(raw.modifiedTime)],
+      note: ""
+    };
+  }
+  const url = String(raw.url || "").trim();        // a typed link (content.js or links.txt)
+  const p = url && url !== "#" ? platformOf(url) : { name: "", type: null };
+  const type = TYPES[String(raw.type || "").toLowerCase()] ? raw.type.toLowerCase()
+             : (p.type || typeFromName(url) || "link");
+  return {
+    type,
+    title: raw.title || titleFromUrl(url),
+    url, download: raw.download || "",
+    meta: [p.name],
+    note: raw.note || ""
+  };
+}
+
+/* Drive mode: keep the planned outline (content.js) and attach each Drive file to its topic.
+   A file matches a topic by its leading number ("03 - Merge sort.pdf" -> topic 3 of that unit)
+   or by the topic title appearing in the file name. Unmatched Drive items are added to the unit. */
+function mergeDrive(data) {
+  const key = t => String(t || "").toLowerCase().replace(/\.[a-z0-9]{1,5}$/, "").replace(/[^a-z0-9]+/g, "");
+  const dmods = data.modules || [];
+  const used = new Set();
+  const out = CONTENT.map((pm, i) => {
+    const pno = splitTitle(pm.title).no || String(i + 1);
+    const dm = dmods.find(m => (String(m.title).match(/module\s*(\d+)/i) || [])[1] === pno);
+    if (dm) used.add(dm);
+    const units = pm.units.map((pu, j) => {
+      const du = dm && (dm.units || []).find(u => (String(u.title).match(/unit\s*(\d+)/i) || [])[1] === String(j + 1));
+      const files = du ? du.items.slice() : [];
+      const taken = new Set();
+      const items = pu.items.map((pi, k) => {
+        const hit = files.find((f, x) => {
+          if (taken.has(x) || f.kind !== "file") return false;
+          const n = (String(f.name).match(/^\s*0*(\d+)\b/) || [])[1];
+          const a = key(f.name), b = key(pi.title);
+          return (n && +n === k + 1) || (b.length > 5 && (a.includes(b) || (a.length > 5 && b.includes(a))));
+        });
+        if (!hit) return pi;
+        taken.add(files.indexOf(hit));
+        const type = typeFromName(hit.name, hit.mimeType) || "slides";
+        const native = String(hit.mimeType).startsWith("application/vnd.google-apps");
+        return { type, title: pi.title, url: hit.url || `https://drive.google.com/file/d/${hit.id}/view`,
+                 download: native ? "" : `https://drive.google.com/uc?export=download&id=${hit.id}`, note: pi.note || "" };
+      });
+      const extra = files.filter((f, x) => !taken.has(x));
+      return { title: pu.title, items: items.concat(extra) };
+    });
+    return { title: pm.title, units };
+  });
+  dmods.filter(m => !used.has(m) && /^\s*module\s*\d/i.test(m.title)).forEach(m => out.push(m));
+  return out;
+}
+
+function normalise(data) {
+  const mods = Array.isArray(data) ? data : (data.modules || []);
+  return mods.map((m, i) => {
+    const mt = splitTitle(m.title);
+    const no = mt.no || String(i + 1);
+    const units = (m.units || []).map((u, j) => {
+      const ut = splitTitle(u.title);
+      const items = (u.items || []).map(normItem)
+        .map((it, k) => ({ ...it, k, uid: `t-${no}-${j}-${k}` }))   // stable anchor, survives sorting
+        .sort((a, b) => ORDER.indexOf(a.type) - ORDER.indexOf(b.type) || a.k - b.k);
+      return { no: ut.no || `${no}.${j + 1}`, title: ut.title, items };
+    });
+    return { no, title: mt.title, units };
+  });
+}
+
+/* Coding exercises: one entry per class session */
+const EX_ORDER = ["practice", "code", "video", "reading", "notes", "slides", "link"];
+const isoDate = (y, m, d) => `${y}-${String(m).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+function parseSessionTitle(s) {
+  s = String(s || "").trim();
+  let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})\s*[-–—:|]?\s*(.*)$/);          // 2026-12-14 Merge sort
+  if (m) return { date: isoDate(m[1], m[2], m[3]), no: null, title: m[4] };
+  m = s.match(/^(\d{1,2})[-./](\d{1,2})[-./](\d{4})\s*[-–—:|]?\s*(.*)$/);      // 14-12-2026 Merge sort
+  if (m) return { date: isoDate(m[3], m[2], m[1]), no: null, title: m[4] };
+  const t = splitTitle(s);                                                       // Session 5 - Merge sort
+  return { date: "", no: t.no, title: t.no ? t.title : s };
+}
+function normaliseSessions(list) {
+  const out = (list || []).map(raw => {
+    const p = raw.date ? { date: String(raw.date), no: raw.session ? String(raw.session) : null, title: raw.title || "" }
+                       : parseSessionTitle(raw.title);
+    const items = (raw.items || []).map(normItem).map((it, k) => ({ ...it, k }))
+      .sort((a, b) => EX_ORDER.indexOf(a.type) - EX_ORDER.indexOf(b.type) || a.k - b.k);
+    return { ...p, items };
+  });
+  if (out.length && out.every(x => x.date)) out.sort((a, b) => a.date.localeCompare(b.date));
+  out.forEach((x, i) => { x.no = x.no || String(i + 1); if (!x.title) x.title = `Session ${x.no}`; });
+  return out;
+}
+
+/* ===================== Render ===================== */
+let modules = [], sessions = [], activeType = "all", demo = false;
+
+function counts(items) {
+  const n = {}; items.forEach(it => n[it.type] = (n[it.type] || 0) + 1); return n;
+}
+
+function metaCell(it) {
+  const parts = it.meta.filter(Boolean).map(esc);
+  if (it.note) {
+    const d = it.note.match(/^(easy|medium|hard)\b/i);
+    parts.push(d ? `<span class="diff ${d[1].toLowerCase()}">${esc(it.note)}</span>` : esc(it.note));
+  }
+  return parts.join('<span class="sep">·</span>');
+}
+
+function row(it) {
+  const placeholder = !it.url || it.url === "#";
+  const href = placeholder ? "" : ` href="${esc(it.url)}" target="_blank" rel="noopener"`;
+  const title = placeholder ? `<span class="t">${esc(it.title)}</span>` : `<a class="t"${href}>${esc(it.title)}</a>`;
+  const open = placeholder ? `<span class="btn off" title="Link not added yet">Soon</span>`
+                           : `<a class="btn"${href}>Open<span aria-hidden="true"> ↗</span></a>`;
+  const dl = it.download ? `<a class="btn ghost" href="${esc(it.download)}" title="Download" aria-label="Download ${esc(it.title)}">⤓</a>` : "";
+  return `<tr id="${esc(it.uid || "")}" style="--c:var(--t-${it.type})">
+    <td class="c-type"><span class="tag">${ico(it.type)}${TYPES[it.type].label}</span></td>
+    <td class="c-title">${title}</td>
+    <td class="c-meta">${metaCell(it)}</td>
+    <td class="c-act">${open}${dl}</td></tr>`;
+}
+
+function pills(n) {
+  return ORDER.filter(t => n[t]).map(t =>
+    `<span class="pill" style="--c:var(--t-${t})" title="${n[t]} ${TYPES[t].plural}">${ico(t)}${n[t]}</span>`).join("");
+}
+
+function render() {
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  const filtering = q || activeType !== "all";
+  let html = "";
+
+  for (const m of modules) {
+    let unitsHtml = "", shown = 0, unitCount = 0;
+    for (const u of m.units) {
+      const ctx = `${m.title} ${u.title}`.toLowerCase();
+      const items = u.items.filter(it =>
+        (activeType === "all" || it.type === activeType) &&
+        (!q || `${it.title} ${it.meta.join(" ")} ${it.note} ${ctx}`.toLowerCase().includes(q)));
+      if (filtering && !items.length) continue;
+      unitCount++; shown += items.length;
+      unitsHtml += `<table class="unit">
+        <caption><div class="cap"><span class="unit-no">Unit ${esc(u.no)}</span><span class="unit-title">${esc(u.title)}</span>
+          <span class="pills">${pills(counts(items))}</span></div></caption>
+        <colgroup><col class="w-type"><col><col class="w-meta"><col class="w-act"></colgroup>
+        <thead><tr><th scope="col">Type</th><th scope="col">Resource</th><th scope="col">Source / details</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
+        <tbody>${items.length ? items.map(row).join("")
+          : `<tr class="empty-row"><td colspan="4">Materials for this unit will be posted here.</td></tr>`}</tbody>
+      </table>`;
+    }
+    if (filtering && !unitCount) continue;
+    html += `<section class="module" id="module-${esc(m.no)}">
+      <details open>
+        <summary class="mod-head">
+          <span class="mod-num">${esc(pad(m.no))}</span>
+          <span class="mod-titles"><span class="kicker">Module ${esc(m.no)}</span><h2>${esc(m.title)}</h2></span>
+          <span class="mod-meta">${unitCount} unit${unitCount === 1 ? "" : "s"}<br>${shown} resource${shown === 1 ? "" : "s"}</span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <div class="mod-body">${unitsHtml}</div>
+      </details>
+    </section>`;
+  }
+  document.getElementById("content").innerHTML = html || `<p class="empty">Nothing matches that search.</p>`;
+}
+
+function renderOverview() {
+  const all = modules.flatMap(m => m.units.flatMap(u => u.items));
+  const n = counts(all);
+  const unitsTotal = modules.reduce((s, m) => s + m.units.length, 0);
+  const stat = (v, l) => `<span><strong>${v}</strong>${l}</span>`;
+  document.getElementById("stats").innerHTML =
+    stat(modules.length, "modules") + stat(unitsTotal, "units") +
+    stat((n.notes || 0) + (n.slides || 0), "notes & slides") + stat(n.code || 0, "code files") +
+    stat(n.video || 0, "videos") +
+    stat(sessions.reduce((s, x) => s + x.items.filter(i => i.type === "practice").length, 0), "practice problems");
+
+  const NEON = ["var(--neon)", "var(--accent)", "var(--hot)", "var(--t-video)", "var(--t-slides)", "var(--t-reading)"];
+  const totalUnits = modules.reduce((s, m) => s + m.units.length, 0);
+  document.getElementById("glanceMeta").textContent = `${modules.length} modules · ${totalUnits} units`;
+  document.getElementById("syllabus").innerHTML = modules.map((m, i) => {
+    const c = m.units.reduce((s, u) => s + u.items.length, 0);
+    const units = m.units.map(u => `
+      <details class="g-unit">
+        <summary>
+          <span class="g-uno">Unit ${esc(u.no)}</span>
+          <span class="g-uname">${esc(u.title)}</span>
+          <span class="g-ucount">${u.items.length}</span>
+        </summary>
+        <ol class="g-topics">${u.items.slice().sort((a, b) => a.k - b.k).map(it =>
+          `<li><a class="g-topic" href="#${esc(it.uid)}">${esc(it.title)}</a></li>`).join("")}</ol>
+      </details>`).join("");
+    return `<div class="g-slot" style="--i:${i}">
+      <div class="g-card" style="--c:${NEON[i % NEON.length]}">
+        <span class="g-no">${esc(pad(m.no))}</span>
+        <a class="g-title" href="#module-${esc(m.no)}">${esc(m.title)}</a>
+        <div class="g-tree">${units}</div>
+        <span class="g-foot"><b>${c}</b> resources · ${m.units.length} unit${m.units.length === 1 ? "" : "s"}</span>
+      </div></div>`;
+  }).join("");
+
+  const used = ORDER.filter(t => n[t]);
+  document.getElementById("chips").innerHTML =
+    `<button class="chip" data-type="all" aria-pressed="true">All</button>` +
+    used.map(t => `<button class="chip" data-type="${t}" aria-pressed="false" style="--c:var(--t-${t})">${ico(t)}${TYPES[t].label}</button>`).join("");
+}
+
+/* ===================== Events ===================== */
+document.getElementById("search").addEventListener("input", render);
+document.getElementById("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  activeType = b.dataset.type;
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+  render();
+});
+document.getElementById("toggleAll").addEventListener("click", e => {
+  const all = [...document.querySelectorAll(".module details")];
+  const open = !all.every(d => d.open);
+  all.forEach(d => d.open = open);
+  e.currentTarget.textContent = open ? "Collapse all" : "Expand all";
+});
+document.getElementById("content").addEventListener("click", e => {
+  if (demo && e.target.closest("a[href='#']")) e.preventDefault();
+});
+
+/* ===================== Start ===================== */
+async function loadDrive() {
+  const res = await fetch(CONFIG.scriptUrl);
+  if (!res.ok) throw new Error("Could not load the Drive folder. Check the script URL and that the web app is deployed with access set to 'Anyone'.");
+  return res.json();
+}
+
+/* ===================== Views: #materials, #exercises, #tracker =====================
+   The open section is kept in `currentView`. The address bar is updated when the browser
+   allows it, so links like yoursite/#exercises still work; inside sandboxed previews and
+   some embeds that isn't allowed, and the page simply works without it. */
+const VIEWS = ["materials", "exercises", "labs", "papers", "cheatsheet", "tracker"];
+let currentView = null;
+
+function viewFromHash(h) {
+  return VIEWS.includes(h) ? h
+    : h.startsWith("session-") ? "exercises"
+    : (h.startsWith("module-") || h.startsWith("t-")) ? "materials" : null;
+}
+function setUrlHash(h) {
+  try { history.pushState(null, "", h || location.href.split("#")[0]); } catch (e) { /* sandboxed page: ignore */ }
+}
+function applyView(v, scroll) {
+  currentView = v;
+  VIEWS.forEach(x => { const el = document.getElementById("view-" + x); if (el) el.hidden = x !== v; });
+  document.querySelectorAll(".vt").forEach(a => a.toggleAttribute("aria-current", a.dataset.view === v));
+  document.getElementById("viewHint").hidden = !!v;
+  if (v && scroll) {
+    const top = document.getElementById("view-" + v).getBoundingClientRect().top + scrollY - 12;
+    scrollTo({ top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    if (v === "tracker") setTimeout(() => document.getElementById("roll").focus({ preventScroll: true }), 400);
+  }
+}
+function showView(scroll) {                       // follow the address bar (#exercises, #module-3, #session-12)
+  const h = location.hash.slice(1);
+  const v = viewFromHash(h);
+  applyView(v, scroll === true && VIEWS.includes(h));
+  if (h.startsWith("module-") || h.startsWith("session-")) {
+    const d = document.querySelector(`#${CSS.escape(h)} details`); if (d) { d.open = true; d.scrollIntoView(); }
+  } else if (h.startsWith("t-")) {                // a shared link to one topic's row
+    const tr = document.getElementById(h);
+    if (tr) {
+      const d = tr.closest("details"); if (d) d.open = true;
+      tr.scrollIntoView({ block: "center" });
+      tr.classList.add("flash");
+    }
+  }
+}
+window.addEventListener("hashchange", () => showView(true));
+window.addEventListener("popstate", () => showView(false));
+
+/* Course at a glance: open Course materials at that module */
+document.getElementById("syllabus").addEventListener("click", e => {
+  const topic = e.target.closest("a.g-topic");             // a topic -> its row in Course materials
+  if (topic) { e.preventDefault(); gotoResource(topic.getAttribute("href").slice(1)); return; }
+  const a = e.target.closest("a.g-title"); if (!a) return;  // unit summaries toggle on their own
+  e.preventDefault();
+  const id = a.getAttribute("href").slice(1);
+  applyView("materials");
+  const sec = document.getElementById(id), d = sec && sec.querySelector("details");
+  if (d) { d.open = true; sec.scrollIntoView({ behavior: smoothness() }); }
+  setUrlHash("#" + id);
+});
+
+function smoothness() {
+  return matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+}
+
+/* Open Course materials at one topic's row and flash it */
+function gotoResource(uid) {
+  applyView("materials");
+
+  // a live search or type filter could be hiding the row - clear it first
+  const search = document.getElementById("search");
+  if (search.value || activeType !== "all") {
+    search.value = "";
+    activeType = "all";
+    document.querySelectorAll("#chips .chip").forEach(c =>
+      c.setAttribute("aria-pressed", c.dataset.type === "all"));
+    render();
+  }
+
+  const tr = document.getElementById(uid);
+  if (!tr) return;
+  const d = tr.closest("details");
+  if (d) d.open = true;
+  tr.scrollIntoView({ behavior: smoothness(), block: "center" });
+  document.querySelectorAll("tr.flash").forEach(x => x.classList.remove("flash"));
+  void tr.offsetWidth;                 // restart the animation if the same row is picked twice
+  tr.classList.add("flash");
+  setUrlHash("#" + uid);
+}
+
+/* Tap a card to open its section; tap the open card again to close it */
+document.querySelectorAll(".vt").forEach(a => a.addEventListener("click", e => {
+  e.preventDefault();
+  const v = a.dataset.view;
+  if (currentView === v) { applyView(null); setUrlHash(""); }
+  else { applyView(v, true); setUrlHash("#" + v); }
+}));
+
+/* ---- Remember the last Drive answer so a repeat visit paints at once ---- */
+const CACHE_KEY = "daa-drive-v1";
+function readCache() {
+  try { const t = localStorage.getItem(CACHE_KEY); return t ? JSON.parse(t) : null; } catch (e) { return null; }
+}
+function writeCache(d) {
+  try { localStorage.setItem(CACHE_KEY, JSON.stringify(d)); } catch (e) { /* blocked or full: no cache, no harm */ }
+}
+
+/* Draw everything from whatever we have now. data = null -> the planned outline in content.js */
+function applyData(data) {
+  if (data) {
+    const hasModuleFolders = (data.modules || []).some(m => /^\s*module\s*\d/i.test(m.title || ""));
+    modules = normalise(typeof CONTENT !== "undefined" ? (hasModuleFolders ? mergeDrive(data) : CONTENT) : data);
+    sessions = normaliseSessions(data.exercises || []);
+    if (typeof driveLabs !== "undefined") driveLabs = data.labs || null;
+    if (typeof drivePapers !== "undefined") drivePapers = data.papers || null;
+  } else {
+    modules  = normalise(typeof CONTENT !== "undefined" ? CONTENT : []);
+    sessions = normaliseSessions(typeof EXERCISES !== "undefined" ? EXERCISES : []);
+  }
+
+  renderOverview();
+  render();
+
+  const res = modules.reduce((s, m) => s + m.units.reduce((t, x) => t + x.items.length, 0), 0);
+  const probs = sessions.reduce((s, x) => s + x.items.filter(i => i.type === "practice").length, 0);
+  document.getElementById("vtMeta-materials").textContent = `${modules.length} modules · ${res} resources`;
+  document.getElementById("vtMeta-exercises").textContent = `${sessions.length} sessions · ${probs} problems`;
+  document.getElementById("vtMeta-tracker").textContent = "Roll-number lookup";
+
+  const labs = typeof labList === "function" ? labList() : [];
+  const papers = typeof paperList === "function" ? paperList() : [];
+  const algos = typeof CHEAT_GROUPS !== "undefined" ? CHEAT_GROUPS.reduce((s, g) => s + g.rows.length, 0) : 0;
+  const yrs = new Set(papers.map(p => p.year)).size;
+  document.getElementById("vtMeta-labs").textContent = `${labs.length} programs · C`;
+  document.getElementById("vtMeta-papers").textContent = `${papers.length} papers · ${yrs} year${yrs === 1 ? "" : "s"}`;
+  document.getElementById("vtMeta-cheatsheet").textContent = `${algos} algorithms · ready now`;
+
+  if (typeof renderExercises === "function") renderExercises();
+  if (typeof renderLabs === "function") renderLabs();
+  if (typeof renderPapers === "function") renderPapers();
+  if (typeof renderCheat === "function") renderCheat();
+}
+
+async function init() {
+  document.title = `${CONFIG.courseTitle} · ${CONFIG.classTag}`;
+  document.getElementById("courseTitle").textContent = CONFIG.courseTitle;
+  document.getElementById("classTag").textContent = CONFIG.classTag;
+  document.getElementById("instructor").textContent = CONFIG.instructor;
+  document.getElementById("avatar").textContent = CONFIG.instructor.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+  document.getElementById("footer").textContent = `${CONFIG.courseTitle} · ${CONFIG.classTag} · ${CONFIG.instructor}`;
+
+  // Syllabus download button
+  if (CONFIG.syllabusUrl) {
+    const btn = document.getElementById("syllabusBtn");
+    btn.href = CONFIG.syllabusUrl; btn.hidden = false;
+  }
+
+  // Reference books
+  if (CONFIG.books && CONFIG.books.length) {
+    const ref = document.getElementById("references");
+    ref.innerHTML = `<h3>Reference Books</h3><ol>${CONFIG.books.map(b => `<li>${esc(b)}</li>`).join("")}</ol>`;
+    ref.hidden = false;
+  }
+
+  const live = !!CONFIG.scriptUrl;
+  const cached = live ? readCache() : null;
+
+  // 1. Paint straight away: last visit's Drive data, or the planned outline.
+  if (!live) {
+    demo = true;
+    const note = document.getElementById("demoNote");
+    if (note) note.hidden = !JSON.stringify(typeof CONTENT !== "undefined" ? CONTENT : []).includes('"#"');
+  }
+  applyData(cached);
+  showView();
+  if (!live) return;
+
+  // 2. Then fetch Drive in the background and repaint when it lands.
+  try {
+    const data = await loadDrive();
+    writeCache(data);
+    applyData(data);
+    if (location.hash) showView();
+  } catch (err) {
+    if (!cached) {                                  // nothing to show: say what went wrong
+      document.getElementById("content").innerHTML = `<p class="note">${esc(err.message)}</p>`;
+      const ex = document.getElementById("exList"); if (ex) ex.innerHTML = `<p class="note">${esc(err.message)}</p>`;
+    }
+  }
+}
+document.addEventListener("DOMContentLoaded", init);
+
+</script>
+  <script>
+/* ===================== Coding exercises tab (no need to edit) ===================== */
+const PLATFORM_COLORS = {
+  LeetCode: "#d9860a", Codeforces: "#1f78c1", GeeksforGeeks: "#2f8d46", HackerRank: "#169c46",
+  CodeChef: "#7b5a43", HackerEarth: "#3a4a8a", SPOJ: "#3d6fb6", AtCoder: "#5a5a5a", CSES: "#5a5a8a",
+  InterviewBit: "#2f7de1", Code360: "#e0661b"
+};
+let exFilter = "all", exNewest = true;
+
+const exKey = it => it.type === "practice" ? "p:" + (it.meta[0] || "Problem") : "t:" + it.type;
+const exLabel = key => key.startsWith("p:") ? key.slice(2) : key === "t:code" ? "Code" : TYPES[key.slice(2)].label;
+const todayIso = () => { const d = new Date(); return isoDate(d.getFullYear(), d.getMonth() + 1, d.getDate()); };
+
+function exTag(it) {
+  if (it.type !== "practice") return `<span class="tag" style="--c:var(--t-${it.type})">${ico(it.type)}${TYPES[it.type].label}</span>`;
+  const name = it.meta[0] || "Problem";
+  return `<span class="tag ptag" style="--c:${PLATFORM_COLORS[name] || "var(--t-practice)"}">${ico("practice")}${esc(name)}</span>`;
+}
+
+function exRow(it) {
+  const placeholder = !it.url || it.url === "#";
+  const href = placeholder ? "" : ` href="${esc(it.url)}" target="_blank" rel="noopener"`;
+  const title = placeholder ? `<span class="t">${esc(it.title)}</span>` : `<a class="t"${href}>${esc(it.title)}</a>`;
+  const open = placeholder ? `<span class="btn off" title="Link not added yet">Soon</span>`
+             : `<a class="btn"${href}>${it.type === "practice" ? "Solve" : "Open"}<span aria-hidden="true"> ↗</span></a>`;
+  const dl = it.download ? `<a class="btn ghost" href="${esc(it.download)}" title="Download" aria-label="Download ${esc(it.title)}">⤓</a>` : "";
+  const details = it.type === "practice" ? metaCell({ meta: [], note: it.note }) : metaCell(it);
+  return `<tr style="--c:var(--t-${it.type})">
+    <td class="c-type">${exTag(it)}</td><td class="c-title">${title}</td>
+    <td class="c-meta">${details}</td><td class="c-act">${open}${dl}</td></tr>`;
+}
+
+function fmtSessionDate(iso) {
+  const d = new Date(iso + "T00:00:00");
+  return isNaN(d) ? null : {
+    day: d.getDate(), mon: d.toLocaleDateString(undefined, { month: "short" }).toUpperCase(),
+    long: d.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short", year: "numeric" })
+  };
+}
+
+function renderExercises() {
+  const all = sessions.flatMap(s => s.items);
+  const probs = all.filter(i => i.type === "practice").length, codes = all.filter(i => i.type === "code").length;
+  const plats = new Set(all.filter(i => i.type === "practice").map(i => i.meta[0]).filter(Boolean));
+  const st = (v, l) => `<div class="tr-stat"><strong>${v}</strong><span>${l}</span></div>`;
+  document.getElementById("exStats").innerHTML =
+    st(sessions.length, "class sessions") + st(probs, "practice problems") + st(codes, "code files") +
+    (plats.size ? st(plats.size, plats.size === 1 ? "platform" : "platforms") : "");
+  document.getElementById("exStats").style.gridTemplateColumns = `repeat(${plats.size ? 4 : 3}, 1fr)`;
+
+  const keys = [...new Set(all.map(exKey))].sort((a, b) => (a[0] === b[0] ? 0 : a[0] === "p" ? -1 : 1));
+  document.getElementById("exChips").innerHTML =
+    `<button class="chip" data-k="all" aria-pressed="${exFilter === "all"}">All</button>` +
+    keys.map(k => {
+      const c = k.startsWith("p:") ? (PLATFORM_COLORS[k.slice(2)] || "var(--t-practice)") : `var(--t-${k.slice(2)})`;
+      return `<button class="chip" data-k="${esc(k)}" aria-pressed="${exFilter === k}" style="--c:${c}">${ico(k.startsWith("p:") ? "practice" : k.slice(2))}${esc(exLabel(k))}</button>`;
+    }).join("");
+  renderSessions();
+}
+
+function renderSessions() {
+  const q = document.getElementById("exSearch").value.trim().toLowerCase();
+  const filtering = q || exFilter !== "all";
+  const today = todayIso();
+  const list = exNewest ? [...sessions].reverse() : sessions;
+  let html = "", shown = 0;
+  for (const s of list) {
+    const items = s.items.filter(it => (exFilter === "all" || exKey(it) === exFilter) &&
+      (!q || `${it.title} ${it.meta.join(" ")} ${it.note} ${s.title}`.toLowerCase().includes(q)));
+    if (filtering && !items.length) continue;
+    const d = s.date ? fmtSessionDate(s.date) : null;
+    const np = items.filter(i => i.type === "practice").length, nc = items.filter(i => i.type === "code").length;
+    const open = filtering || shown < 4;
+    shown++;
+    html += `<section class="module session" id="session-${esc(s.no)}">
+      <details${open ? " open" : ""}>
+        <summary class="mod-head">
+          <span class="mod-num ses-date">${d ? `<b>${d.day}</b><small>${esc(d.mon)}</small>` : `<b>${esc(s.no)}</b><small>SESSION</small>`}</span>
+          <span class="mod-titles"><span class="kicker">Session ${esc(s.no)}${d ? ` · ${esc(d.long)}` : ""}${s.date === today ? ` <span class="today">Today</span>` : ""}</span>
+            <h2>${esc(s.title)}</h2></span>
+          <span class="mod-meta">${np} problem${np === 1 ? "" : "s"}<br>${nc} code file${nc === 1 ? "" : "s"}</span>
+          <span class="chev" aria-hidden="true"></span>
+        </summary>
+        <div class="mod-body"><table class="unit ex-table">
+          <colgroup><col class="w-type"><col><col class="w-meta"><col class="w-act"></colgroup>
+          <thead><tr><th scope="col">Source</th><th scope="col">Problem / file</th><th scope="col">Difficulty / notes</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
+          <tbody>${items.length ? items.map(exRow).join("") : `<tr class="empty-row"><td colspan="4">Exercises for this session will be posted here.</td></tr>`}</tbody>
+        </table></div>
+      </details>
+    </section>`;
+  }
+  document.getElementById("exList").innerHTML = html ||
+    `<p class="empty">${sessions.length ? "Nothing matches that search." : "No class sessions have been added yet."}</p>`;
+}
+
+document.getElementById("exSearch").addEventListener("input", renderSessions);
+document.getElementById("exChips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  exFilter = b.dataset.k;
+  document.querySelectorAll("#exChips .chip").forEach(c => c.setAttribute("aria-pressed", c === b));
+  renderSessions();
+});
+document.getElementById("exOrder").addEventListener("click", e => {
+  exNewest = !exNewest;
+  e.currentTarget.textContent = exNewest ? "Oldest first" : "Newest first";
+  renderSessions();
+});
+document.getElementById("exList").addEventListener("click", e => {
+  if (e.target.closest("a[href='#']")) e.preventDefault();
+});
+
+</script>
+  <script>
+/* ============ Lab programs · Question papers · Cheat sheet (no need to edit) ============ */
+
+const TECH_COLORS = {
+  "Divide & Conquer": "var(--accent)",
+  "Greedy": "var(--neon)",
+  "Dynamic Programming": "var(--t-slides)",
+  "DP": "var(--t-slides)",
+  "Backtracking": "var(--t-video)",
+  "Branch & Bound": "var(--hot)",
+  "Disjoint sets": "var(--t-reading)",
+  "Brute force": "var(--muted)"
+};
+let labFilter = "all", qpFilter = "all";
+let driveLabs = null, drivePapers = null;   // filled by init() when CONFIG.scriptUrl is set
+
+const unitLabel = u => `${u} ${(typeof UNIT_NAMES !== "undefined" && UNIT_NAMES[u]) || ""}`.trim();
+const fileName = f => String(f.name || f.title || "").trim();
+
+/* The 13 programs are fixed by the syllabus, so Drive only fills in the code links:
+   a file named "01 - Quick sort.c" becomes the link for program 01. */
+function labList() {
+  const base = (typeof LAB_PROGRAMS !== "undefined" ? LAB_PROGRAMS : []).map(l => ({ ...l }));
+  (driveLabs || []).forEach(f => {
+    const m = fileName(f).match(/^(\d{1,2})\b/);
+    if (!m) return;
+    const prog = base.find(l => l.no === +m[1]);
+    if (prog && f.url) prog.url = f.url;
+  });
+  return base;
+}
+
+/* Question papers in Drive replace the list in papers.js.
+   Units are taken from the exam name, which follows the usual pattern. */
+function paperList() {
+  if (!drivePapers || !drivePapers.length) return typeof QPAPERS !== "undefined" ? QPAPERS : [];
+  const unitsFor = exam =>
+    /mid[\s-]*1/i.test(exam) ? ["1.1", "1.2"] :
+    /mid[\s-]*2/i.test(exam) ? ["2.1", "2.2", "2.3"] :
+                               ["1.1", "1.2", "2.1", "2.2", "2.3"];
+  return drivePapers.flatMap(y => (y.items || []).map(f => {
+    const exam = fileName(f).replace(/\.[a-z0-9]+$/i, "");
+    return { year: y.year, exam, units: unitsFor(exam), url: f.url || "#" };
+  }));
+}
+
+/* ---------------------------------- Lab programs ---------------------------------- */
+function renderLabs() {
+  const labs = labList();
+  const host = document.getElementById("labList");
+  if (!host) return;
+
+  const done = labs.filter(l => l.url && l.url !== "#").length;
+  const techs = [...new Set(labs.map(l => l.technique))];
+  const st = (v, l) => `<div class="tr-stat"><strong>${v}</strong><span>${l}</span></div>`;
+  document.getElementById("labStats").innerHTML =
+    st(labs.length, "programs") + st(techs.length, "techniques") +
+    st(`${done}<small> / ${labs.length}</small>`, "code posted");
+
+  const units = [...new Set(labs.map(l => l.unit))].sort();
+  document.getElementById("labChips").innerHTML =
+    `<button class="chip" data-unit="all" aria-pressed="${labFilter === "all"}">All</button>` +
+    units.map(u => `<button class="chip" data-unit="${esc(u)}" aria-pressed="${labFilter === u}"
+      style="--c:var(--accent)">Unit ${esc(unitLabel(u))}</button>`).join("");
+
+  const shown = labs.filter(l => labFilter === "all" || l.unit === labFilter);
+  if (!shown.length) { host.innerHTML = `<p class="empty">No programs for that unit.</p>`; return; }
+
+  host.innerHTML = `<div class="lab-grid">` + shown.map(l => {
+    const placeholder = !l.url || l.url === "#";
+    const c = TECH_COLORS[l.technique] || "var(--accent)";
+    const open = placeholder
+      ? `<span class="btn off" title="Code not posted yet">Soon</span>`
+      : `<a class="btn" href="${esc(l.url)}" target="_blank" rel="noopener">Open code<span aria-hidden="true"> ↗</span></a>`;
+    const inp = l.input
+      ? `<a class="btn ghost" href="${esc(l.input)}" target="_blank" rel="noopener" title="Sample input">Input</a>` : "";
+    return `<article class="lab-card" style="--c:${c}">
+      <div class="lab-top">
+        <span class="lab-no">${String(l.no).padStart(2, "0")}</span>
+        <span class="tag" style="--c:${c}">${esc(l.technique)}</span>
+      </div>
+      <h3 class="lab-title">${esc(l.title)}</h3>
+      <p class="lab-brief">${esc(l.brief || "")}</p>
+      <div class="lab-foot">
+        <span class="lab-unit">Unit ${esc(l.unit)}</span>
+        <span class="lab-acts">${open}${inp}</span>
+      </div>
+    </article>`;
+  }).join("") + `</div>`;
+}
+
+/* --------------------------------- Question papers -------------------------------- */
+function renderPapers() {
+  const papers = paperList();
+  const host = document.getElementById("qpList");
+  if (!host) return;
+
+  const years = [...new Set(papers.map(p => p.year))].sort().reverse();
+  const live = papers.filter(p => p.url && p.url !== "#").length;
+  const st = (v, l) => `<div class="tr-stat"><strong>${v}</strong><span>${l}</span></div>`;
+  document.getElementById("qpStats").innerHTML =
+    st(papers.length, "papers") + st(years.length, "years") +
+    st(`${live}<small> / ${papers.length}</small>`, "uploaded");
+
+  const units = [...new Set(papers.flatMap(p => p.units || []))].sort();
+  document.getElementById("qpChips").innerHTML =
+    `<button class="chip" data-unit="all" aria-pressed="${qpFilter === "all"}">All units</button>` +
+    units.map(u => `<button class="chip" data-unit="${esc(u)}" aria-pressed="${qpFilter === u}"
+      style="--c:var(--hot)">${esc(unitLabel(u))}</button>`).join("");
+
+  const shown = papers.filter(p => qpFilter === "all" || (p.units || []).includes(qpFilter));
+  if (!shown.length) { host.innerHTML = `<p class="empty">No papers cover that unit yet.</p>`; return; }
+
+  host.innerHTML = years.map(y => {
+    const inYear = shown.filter(p => p.year === y);
+    if (!inYear.length) return "";
+    return `<section class="qp-year">
+      <h3 class="qp-y"><span>${esc(y)}</span><small>${inYear.length} paper${inYear.length === 1 ? "" : "s"}</small></h3>
+      <div class="qp-rows">${inYear.map(p => {
+        const placeholder = !p.url || p.url === "#";
+        const open = placeholder
+          ? `<span class="btn off" title="Not uploaded yet">Soon</span>`
+          : `<a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">Open<span aria-hidden="true"> ↗</span></a>`;
+        return `<article class="qp-row">
+          <span class="qp-exam">${esc(p.exam)}</span>
+          <span class="qp-units">${(p.units || []).map(u =>
+            `<span class="ubadge" title="${esc(unitLabel(u))}">${esc(u)}</span>`).join("")}</span>
+          <span class="qp-note muted">${esc(p.note || "")}</span>
+          <span class="qp-act">${open}</span>
+        </article>`;
+      }).join("")}</div>
+    </section>`;
+  }).join("");
+}
+
+/* ----------------------------------- Cheat sheet ---------------------------------- */
+function renderCheat() {
+  const host = document.getElementById("csList");
+  if (!host || typeof CHEAT_GROUPS === "undefined") return;
+
+  const total = CHEAT_GROUPS.reduce((s, g) => s + g.rows.length, 0);
+  const st = (v, l) => `<div class="tr-stat"><strong>${v}</strong><span>${l}</span></div>`;
+  document.getElementById("csStats").innerHTML =
+    st(total, "algorithms") + st(CHEAT_GROUPS.length, "groups") + st(MASTER_EXAMPLES.length, "worked recurrences");
+
+  const tables = CHEAT_GROUPS.map(g => `
+    <table class="unit cs-table">
+      <caption><div class="cap">
+        <span class="unit-no">Unit ${esc(g.unit)}</span>
+        <span class="unit-title">${esc(g.title)}</span>
+      </div></caption>
+      <colgroup><col><col class="cs-w-tech"><col class="cs-w-c"><col class="cs-w-c"><col class="cs-w-c"><col class="cs-w-c"></colgroup>
+      <thead><tr>
+        <th scope="col">Algorithm</th><th scope="col">Technique</th>
+        <th scope="col">Best</th><th scope="col">Average</th><th scope="col">Worst</th><th scope="col">Space</th>
+      </tr></thead>
+      <tbody>${g.rows.map(r => `<tr style="--c:${TECH_COLORS[r.tech] || "var(--accent)"}">
+        <td class="cs-name"><b>${esc(r.name)}</b>${r.note ? `<small>${esc(r.note)}</small>` : ""}</td>
+        <td class="cs-tech">${esc(r.tech)}</td>
+        <td class="mono cs-c">${esc(r.best)}</td>
+        <td class="mono cs-c">${esc(r.avg)}</td>
+        <td class="mono cs-c worst">${esc(r.worst)}</td>
+        <td class="mono cs-c">${esc(r.space)}</td>
+      </tr>`).join("")}</tbody>
+    </table>`).join("");
+
+  const master = `
+    <div class="tr-card cs-card">
+      <h3 class="cs-h">Master theorem</h3>
+      <p class="cs-sub mono">T(n) = a·T(n/b) + f(n)&nbsp;&nbsp;with a ≥ 1, b &gt; 1</p>
+      <div class="cs-cases">${MASTER_CASES.map(c => `<div class="cs-case">
+        <span class="cs-case-l">${esc(c.label)}</span>
+        <span class="mono cs-when">${esc(c.when)}</span>
+        <span class="mono cs-then">${esc(c.then)}</span>
+      </div>`).join("")}</div>
+      <table class="cs-mini">
+        <thead><tr><th scope="col">Recurrence</th><th scope="col">Solution</th><th scope="col">Where you see it</th></tr></thead>
+        <tbody>${MASTER_EXAMPLES.map(e => `<tr>
+          <td class="mono">${esc(e.rec)}</td><td class="mono cs-res">${esc(e.res)}</td><td class="muted">${esc(e.note)}</td>
+        </tr>`).join("")}</tbody>
+      </table>
+    </div>`;
+
+  const notation = `
+    <div class="tr-card cs-card">
+      <h3 class="cs-h">Asymptotic notation</h3>
+      <table class="cs-mini">
+        <thead><tr><th scope="col">Symbol</th><th scope="col">Name</th><th scope="col">Meaning</th><th scope="col">Used for</th></tr></thead>
+        <tbody>${NOTATIONS.map(n => `<tr>
+          <td class="mono cs-sym">${esc(n.sym)}</td><td><b>${esc(n.name)}</b></td>
+          <td class="muted">${esc(n.mean)}</td><td class="muted">${esc(n.use)}</td>
+        </tr>`).join("")}</tbody>
+      </table>
+      <h4 class="cs-h4">Growth rates, slowest to fastest</h4>
+      <div class="cs-growth">${GROWTH.map((g, i) =>
+        `<span class="cs-g mono" style="--p:${i / (GROWTH.length - 1)}">${esc(g)}</span>`).join(
+        `<span class="cs-lt" aria-hidden="true">&lt;</span>`)}</div>
+    </div>`;
+
+  host.innerHTML = notation + master + tables;
+}
+
+/* ------------------------------------ Events ------------------------------------- */
+document.getElementById("labChips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  labFilter = b.dataset.unit; renderLabs();
+});
+document.getElementById("qpChips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  qpFilter = b.dataset.unit; renderPapers();
+});
+
+</script>
+  <script>
+/* ===================== Assignment tracker ===================== */
+(function () {
+  const $ = id => document.getElementById(id);
+  const MISSING = /^(|-|—|–|x|ns|ab|absent|not submitted|nil|na|n\/a)$/i;
+  const NUM = /^-?\d+(\.\d+)?$/;
+
+  /* ---------- sample data until the sheet is connected ---------- */
+  function demo(roll) {
+    const a = (title, value, max = "10") => ({ title, value, max });
+    return {
+      found: true, demo: true, section: "Section A", roll: roll.toUpperCase(), name: "Sample Student",
+      updated: "2026-12-12T10:00:00Z",
+      assignments: [
+        a("A1: Asymptotic analysis", "9"), a("A2: Recurrences", "7.5"), a("A3: Merge & quick sort", "10"),
+        a("A4: Binary search", "8"), a("A5: Greedy", ""), a("A6: Huffman coding", "Pending"),
+        a("A7: Dynamic programming", "6"), a("A8: Graphs (BFS/DFS)", "")
+      ]
+    };
+  }
+
+  async function fetchRecord(roll) {
+    const url = CONFIG.trackerUrl || "";
+    if (!url) return demo(roll);
+    const q = new URLSearchParams({ roll });
+    const res = await fetch(url + (url.includes("?") ? "&" : "?") + q);
+    if (!res.ok) throw new Error("The tracker could not reach the marks sheet. Please try again later.");
+    return res.json();
+  }
+
+  /* ---------- render ---------- */
+  function render(r) {
+    let done = 0, got = 0, maxAll = 0, hasMax = true;
+    const rows = r.assignments.map((a, i) => {
+      const v = String(a.value ?? "").trim(), m = String(a.max ?? "").trim();
+      const max = NUM.test(m) ? +m : null;
+      if (max === null) hasMax = false; else maxAll += max;
+      let status, cls, marks = "—", pct = 0;
+      if (NUM.test(v)) {
+        done++; got += +v; status = "Completed"; cls = "ok"; marks = v;
+        pct = max ? Math.max(0, Math.min(100, (+v / max) * 100)) : 0;
+      } else if (MISSING.test(v)) {
+        status = "Not submitted"; cls = "miss";
+      } else {
+        done++; status = v.charAt(0).toUpperCase() + v.slice(1); cls = "wait";
+      }
+      return `<tr>
+        <td class="mono num-col">${String(i + 1).padStart(2, "0")}</td>
+        <td class="tr-title">${esc(a.title)}</td>
+        <td><span class="st ${cls}">${esc(status)}</span></td>
+        <td class="num mono">${esc(marks)}${max !== null ? `<span class="muted"> / ${esc(m)}</span>` : ""}</td>
+        <td class="bar-col">${cls === "ok" && max ? `<span class="bar"><i style="width:${pct.toFixed(0)}%"></i></span>` : ""}</td>
+      </tr>`;
+    }).join("");
+
+    const total = r.assignments.length;
+    const round = n => Math.round(n * 100) / 100;
+    const pctAll = hasMax && maxAll ? Math.round((got / maxAll) * 100) : null;
+    const stat = (v, l) => `<div class="tr-stat"><strong>${v}</strong><span>${l}</span></div>`;
+
+    $("trackerResult").innerHTML = `
+      ${r.demo ? `<p class="note">Sample data. Add your Apps Script URL as <code>trackerUrl</code> in <code>js/config.js</code> to read your marks sheets.</p>` : ""}
+      <div class="tr-card tr-report">
+        <div class="tr-who">
+          <div>
+            <p class="kicker">${esc(r.section || "")}</p>
+            <h3>${esc(r.name || r.roll)}</h3>
+            <p class="muted mono">${esc(r.roll)}</p>
+          </div>
+          ${r.updated ? `<p class="muted tr-upd">Marks updated ${esc(fmtDate(r.updated))}</p>` : ""}
+        </div>
+        <div class="tr-stats">
+          ${stat(`${done}<small> / ${total}</small>`, "assignments completed")}
+          ${stat(`${round(got)}${hasMax ? `<small> / ${round(maxAll)}</small>` : ""}`, "total marks")}
+          ${pctAll !== null ? stat(`${pctAll}<small>%</small>`, "overall score") : ""}
+        </div>
+        <div class="bar big" aria-hidden="true"><i style="width:${total ? Math.round(done / total * 100) : 0}%"></i></div>
+        <table class="tr-table">
+          <caption class="sr">Marks per assignment</caption>
+          <thead><tr><th scope="col">No.</th><th scope="col">Assignment</th><th scope="col">Status</th><th scope="col" class="num">Marks</th><th scope="col"><span class="sr">Score bar</span></th></tr></thead>
+          <tbody>${rows || `<tr><td colspan="5" class="muted">No assignments have been added yet.</td></tr>`}</tbody>
+        </table>
+        ${r.remarks ? `<p class="tr-remarks"><b>Remarks:</b> ${esc(r.remarks)}</p>` : ""}
+      </div>`;
+  }
+
+  /* ---------- form ---------- */
+  $("roll").addEventListener("input", () => { $("trackerMsg").textContent = ""; $("trackerMsg").className = "tr-msg"; });
+  $("trackerForm").addEventListener("submit", e => e.preventDefault());
+  $("trackerGo").addEventListener("click", lookup);
+  $("roll").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); lookup(); } });
+  async function lookup() {
+    const roll = $("roll").value.trim(), msg = $("trackerMsg");
+    msg.className = "tr-msg";
+    if (!roll) { msg.textContent = "Enter your roll number first."; msg.classList.add("err"); $("roll").focus(); return; }
+    msg.textContent = "Looking up your record…";
+    $("trackerResult").innerHTML = "";
+    try {
+      const r = await fetchRecord(roll);
+      if (r.error) { msg.textContent = r.error; msg.classList.add("err"); return; }
+      if (!r.found) { msg.textContent = `No record found for roll number "${roll}". Check it and try again.`; msg.classList.add("err"); return; }
+      msg.textContent = "";
+      render(r);
+    } catch (err) {
+      msg.textContent = err.message || "Something went wrong. Please try again."; msg.classList.add("err");
+    }
+  }
+})();
+
+</script>
+  <script>
+/* ===================== A* graph traversal background ===================== */
+(function () {
+  const canvas = document.getElementById("astarBg");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+
+  /* --- theme colours --- */
+  const COL = {
+    node:      "rgba(135,150,173,.12)",    // idle node
+    edge:      "rgba(26,39,56,.4)",        // idle edge
+    open:      "rgba(34,211,238,.5)",      // frontier (cyan)
+    closed:    "rgba(57,255,136,.18)",      // explored (dim green)
+    path:      "#39ff88",                   // final path (neon green)
+    pathGlow:  "rgba(57,255,136,.35)",
+    start:     "#22d3ee",                   // start node
+    end:       "#ff3d71",                   // end node
+  };
+
+  /* --- grid config --- */
+  const SPACING = 52;          // px between nodes
+  let cols, rows, nodes;
+
+  /* --- node object --- */
+  function makeNode(col, row) {
+    return {
+      col, row,
+      x: 0, y: 0,               // set on resize
+      neighbours: [],
+      wall: false,
+      // A* fields
+      g: Infinity, h: 0, f: Infinity,
+      parent: null,
+      state: "idle",             // idle | open | closed | path | start | end
+      stateT: 0,                 // time state was set (for fade-in)
+    };
+  }
+
+  function idx(c, r) { return r * cols + c; }
+
+  /* --- build graph --- */
+  function buildGraph() {
+    nodes = [];
+    for (let r = 0; r < rows; r++)
+      for (let c = 0; c < cols; c++)
+        nodes.push(makeNode(c, r));
+
+    // connect 4-neighbours (+ diagonals at 1.41 cost)
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const n = nodes[idx(c, r)];
+        const dirs = [[0,-1],[0,1],[-1,0],[1,0],[-1,-1],[-1,1],[1,-1],[1,1]];
+        for (const [dc, dr] of dirs) {
+          const nc = c + dc, nr = r + dr;
+          if (nc >= 0 && nc < cols && nr >= 0 && nr < rows) {
+            n.neighbours.push({ node: nodes[idx(nc, nr)], cost: (dc && dr) ? 1.414 : 1 });
+          }
+        }
+      }
+    }
+
+    // scatter random walls (~20%)
+    for (const n of nodes) n.wall = Math.random() < 0.2;
+
+    positionNodes();
+    renderBase();
+  }
+
+  function positionNodes() {
+    const ox = (canvas.width  - (cols - 1) * SPACING) / 2;
+    const oy = (canvas.height - (rows - 1) * SPACING) / 2;
+    for (const n of nodes) {
+      n.x = ox + n.col * SPACING;
+      n.y = oy + n.row * SPACING;
+    }
+  }
+
+  /* --- A* state machine --- */
+  let openSet = [], startNode, endNode, phase, stepTimer, pathNodes = [];
+  const STEP_MS = 38;          // ms between exploration steps
+  const PAUSE_MS = 2800;       // pause after path found before restart
+
+  function heuristic(a, b) {
+    return Math.abs(a.col - b.col) + Math.abs(a.row - b.row);
+  }
+
+  function pickEndpoints() {
+    const margin = 2;
+    const free = nodes.filter(n => !n.wall);
+    if (free.length < 2) return false;
+
+    // pick start in top-left quadrant, end in bottom-right quadrant
+    const topLeft = free.filter(n => n.col < cols / 2 && n.row < rows / 2);
+    const botRight = free.filter(n => n.col >= cols / 2 && n.row >= rows / 2);
+    const pool1 = topLeft.length ? topLeft : free;
+    const pool2 = botRight.length ? botRight : free;
+
+    startNode = pool1[Math.floor(Math.random() * pool1.length)];
+    do { endNode = pool2[Math.floor(Math.random() * pool2.length)]; } while (endNode === startNode);
+
+    startNode.state = "start"; startNode.stateT = performance.now();
+    endNode.state = "end"; endNode.stateT = performance.now();
+    return true;
+  }
+
+  function resetSearch() {
+    for (const n of nodes) {
+      n.g = Infinity; n.h = 0; n.f = Infinity;
+      n.parent = null; n.state = n.wall ? "idle" : "idle";
+      n.stateT = 0;
+    }
+    openSet = []; pathNodes = []; phase = "search";
+
+    if (!pickEndpoints()) { phase = "done"; return; }
+
+    startNode.g = 0;
+    startNode.h = heuristic(startNode, endNode);
+    startNode.f = startNode.h;
+    openSet.push(startNode);
+    stepTimer = performance.now();
+  }
+
+  function stepSearch(now) {
+    if (now - stepTimer < STEP_MS) return;
+    stepTimer = now;
+
+    if (!openSet.length) { phase = "pause"; stepTimer = now; return; }
+
+    // pick lowest f
+    openSet.sort((a, b) => a.f - b.f);
+    const cur = openSet.shift();
+
+    if (cur === endNode) {
+      // trace path
+      let p = cur;
+      while (p) { pathNodes.push(p); p = p.parent; }
+      pathNodes.reverse();
+      phase = "reveal"; stepTimer = now; revealIdx = 0;
+      return;
+    }
+
+    if (cur !== startNode) { cur.state = "closed"; cur.stateT = now; }
+
+    for (const { node: nb, cost } of cur.neighbours) {
+      if (nb.wall || nb.state === "closed") continue;
+      const tentG = cur.g + cost;
+      if (tentG < nb.g) {
+        nb.parent = cur;
+        nb.g = tentG;
+        nb.h = heuristic(nb, endNode);
+        nb.f = nb.g + nb.h;
+        if (!openSet.includes(nb)) {
+          openSet.push(nb);
+          if (nb !== endNode) { nb.state = "open"; nb.stateT = now; }
+        }
+      }
+    }
+  }
+
+  let revealIdx = 0;
+  function stepReveal(now) {
+    if (now - stepTimer < 55) return;
+    stepTimer = now;
+    if (revealIdx < pathNodes.length) {
+      const n = pathNodes[revealIdx];
+      n.state = "path"; n.stateT = now;
+      revealIdx++;
+    } else {
+      phase = "pause"; stepTimer = now;
+    }
+  }
+
+  /* --- static layer: idle edges + idle dots, drawn once per graph --- */
+  let base = null;
+  function renderBase() {
+    base = document.createElement("canvas");
+    base.width = canvas.width; base.height = canvas.height;
+    const b = base.getContext("2d");
+
+    // all idle edges in ONE path, one stroke call
+    b.beginPath();
+    for (const n of nodes) {
+      if (n.wall) continue;
+      for (const { node: nb } of n.neighbours) {
+        if (nb.wall || nb.col < n.col || (nb.col === n.col && nb.row < n.row)) continue;
+        b.moveTo(n.x, n.y); b.lineTo(nb.x, nb.y);
+      }
+    }
+    b.strokeStyle = COL.edge; b.lineWidth = 0.6; b.stroke();
+
+    // idle dots in one path, one fill call
+    b.beginPath();
+    for (const n of nodes) {
+      if (n.wall) continue;
+      b.moveTo(n.x + 2.2, n.y);
+      b.arc(n.x, n.y, 2.2, 0, Math.PI * 2);
+    }
+    b.fillStyle = COL.node; b.fill();
+  }
+
+  /* --- drawing --- */
+  function draw(now) {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (base) ctx.drawImage(base, 0, 0);
+
+    // path edges (few) get a glow stroke
+    ctx.beginPath();
+    for (let i = 1; i < pathNodes.length; i++) {
+      const a = pathNodes[i - 1], c = pathNodes[i];
+      if (a.state !== "path" || c.state !== "path") continue;
+      ctx.moveTo(a.x, a.y); ctx.lineTo(c.x, c.y);
+    }
+    ctx.strokeStyle = COL.pathGlow; ctx.lineWidth = 2.5; ctx.stroke();
+
+    // only active nodes are redrawn each frame
+    for (const n of nodes) {
+      if (n.wall || n.state === "idle") continue;
+      const age = n.stateT ? Math.max(0, Math.min((now - n.stateT) / 300, 1)) : 1;
+      let r = 2.2, col = COL.node, glow = false;
+
+      switch (n.state) {
+        case "open":   col = COL.open;   r = 2.8 + age * 0.6; break;
+        case "closed": col = COL.closed; r = 2.2; break;
+        case "path":   col = COL.path;   r = 3.5 + Math.sin(now / 400 + n.col) * 0.5; glow = true; break;
+        case "start":  col = COL.start;  r = 5; glow = true; break;
+        case "end":    col = COL.end;    r = 5; glow = true; break;
+      }
+
+      const rr = Math.max(0, r * age);      // never negative
+      if (!rr) continue;
+      if (glow) { ctx.shadowColor = col; ctx.shadowBlur = 12; }
+      ctx.beginPath();
+      ctx.arc(n.x, n.y, rr, 0, Math.PI * 2);
+      ctx.fillStyle = col;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+  }
+
+  /* --- main loop --- */
+  let running = true;
+  function loop(now) {
+    if (!running) return;
+    try {
+      switch (phase) {
+        case "search": stepSearch(now); break;
+        case "reveal": stepReveal(now); break;
+        case "pause":
+          if (now - stepTimer > PAUSE_MS) {
+            // restart with new walls and new endpoints
+            buildGraph();
+            resetSearch();
+          }
+          break;
+      }
+      draw(now);
+    } catch (e) {
+      // a decorative background must never take the page down
+      phase = "pause"; stepTimer = now;
+    }
+    requestAnimationFrame(loop);
+  }
+
+  /* --- resize --- */
+  function resize() {
+    const doc = document.documentElement;
+    const w = doc.clientWidth  || window.innerWidth  || 800;
+    const h = Math.max(doc.scrollHeight, doc.clientHeight, window.innerHeight || 600);
+    canvas.width  = w;
+    canvas.height = h;
+    canvas.style.height = h + "px";
+    cols = Math.max(3, Math.floor(w / SPACING) - 1);
+    rows = Math.max(3, Math.floor(h / SPACING) - 1);
+    buildGraph();
+    resetSearch();
+  }
+
+  // Debounced resize
+  let resizeTimer;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, 200);
+  });
+
+  // Also resize when content changes height (e.g. opening a tab)
+  let lastH = 0;
+  setInterval(() => {
+    const h = document.documentElement.scrollHeight;
+    if (h !== lastH) { lastH = h; resize(); }
+  }, 1500);
+
+  // Respect reduced motion
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    running = false;
+    canvas.style.display = "none";
+    return;
+  }
+
+  resize();
+  requestAnimationFrame(loop);
+})();
+
+</script>
+</body>
+</html>
