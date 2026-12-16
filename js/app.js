@@ -123,8 +123,10 @@ function mergeDrive(data) {
     const pno = splitTitle(pm.title).no || String(i + 1);
     const dm = dmods.find(m => (String(m.title).match(/module\s*(\d+)/i) || [])[1] === pno);
     if (dm) used.add(dm);
+    const matched = new Set();
     const units = pm.units.map((pu, j) => {
       const du = dm && (dm.units || []).find(u => (String(u.title).match(/unit\s*(\d+)/i) || [])[1] === String(j + 1));
+      if (du) matched.add(du);
       const files = du ? du.items.slice() : [];
       const taken = new Set();
       const items = pu.items.map((pi, k) => {
@@ -144,6 +146,9 @@ function mergeDrive(data) {
       const extra = files.filter((f, x) => !taken.has(x));
       return { title: pu.title, items: items.concat(extra) };
     });
+    // a Drive folder that is not one of the planned units (or loose files in the module
+    // folder, which arrive as "General") must still be shown, not silently dropped
+    if (dm) (dm.units || []).forEach(u => { if (!matched.has(u) && (u.items || []).length) units.push(u); });
     return { title: pm.title, units };
   });
   dmods.filter(m => !used.has(m) && /^\s*module\s*\d/i.test(m.title)).forEach(m => out.push(m));
@@ -335,7 +340,7 @@ async function loadDrive() {
    The open section is kept in `currentView`. The address bar is updated when the browser
    allows it, so links like yoursite/#exercises still work; inside sandboxed previews and
    some embeds that isn't allowed, and the page simply works without it. */
-const VIEWS = ["materials", "exercises", "labs", "papers", "cheatsheet", "tracker"];
+const VIEWS = ["materials", "exercises", "labs", "papers", "cheatsheet", "homework", "tracker"];
 let currentView = null;
 
 function viewFromHash(h) {
