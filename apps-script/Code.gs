@@ -50,11 +50,36 @@ const MARK_SHEETS = [
   { section: 'Section 16', id: '1aZ5LlNAOHNT75t1u-hCwmYQzucBJoqqnhey9sTBhpvw' }
 ];
 
+// ---------- Homework ----------
+// One Google Sheet per section. Each row is one PROBLEM; rows are grouped into
+// homework sets. Create the two sheets, paste their ids here, save, deploy a New version.
+//
+// Sheet layout (row 1 = headings, order does not matter):
+//   Homework   | Problem                          | Deadline   | Note
+//   Homework 1 | Prove the Master theorem, case 2 | 20/12/2026 | Show every step
+//              | Solve T(n) = 2T(n/2) + n log n   |            |
+//              | Give the recurrence tree for ... |            |
+//   Homework 2 | Trace Kruskal on the given graph | 27/12/2026 |
+//
+// Leave the Homework cell empty to add another problem to the set above it.
+// The deadline belongs to the SET: type it once, on that set's first row.
+// Type just "1" and the site shows "Homework 1"; type anything longer and it is
+// shown as you wrote it, e.g. "Homework 2 - Greedy".
+// Format the Deadline column as a Date (Format > Number > Date). An optional Link
+// column makes a problem clickable. Edits show at once - no refresh, no redeploy.
+const HOMEWORK_SHEETS = [
+  { section: '8',  id: 'HOMEWORK_SHEET_ID_FOR_SECTION_8' },
+  { section: '16', id: 'HOMEWORK_SHEET_ID_FOR_SECTION_16' }
+];
+
 function doGet(e) {
   var p = (e && e.parameter) || {};
 
   // --- Assignment tracker lookup ---
   if (p.roll !== undefined) return json(lookupRoll(p.roll));
+
+  // --- Homework for one section ---
+  if (p.homework !== undefined) return json(lookupHomework(p.homework));
 
   // --- Course data ---
   var cache = CacheService.getScriptCache();
@@ -197,3 +222,61 @@ function lookupRoll(roll) {
   return { found: false };
 }
 
+// ---------- Homework for one section: never cached, so edits show at once ----------
+function lookupHomework(section) {
+  var want = String(section || '').replace(/[^0-9]/g, '');
+  var s = null;
+  for (var k = 0; k < HOMEWORK_SHEETS.length; k++) {
+    if (String(HOMEWORK_SHEETS[k].section).replace(/[^0-9]/g, '') === want) { s = HOMEWORK_SHEETS[k]; break; }
+  }
+  if (!s) return { error: 'No homework sheet is set up for section ' + section + '.' };
+  if (!s.id || /^HOMEWORK_SHEET_ID/.test(s.id)) return { section: 'Section ' + want, items: [], notConfigured: true };
+
+  var book = SpreadsheetApp.openById(s.id);
+  var sheet = s.tab ? book.getSheetByName(s.tab) : book.getSheets()[0];
+  if (!sheet) return { error: 'That homework sheet has no readable tab.' };
+  var rows = sheet.getDataRange().getValues();
+  if (rows.length < 2) return { section: 'Section ' + want, items: [] };
+
+  var head = rows[0].map(function (h) { return String(h).trim(); });
+  var find = function (re) { return head.findIndex(function (h) { return re.test(h); }); };
+  var setCol  = find(/^(homework|hw|assignment|set)\b/i);
+  var probCol = find(/^(problem|question|part|task|item)/i);
+  var dueCol  = find(/^(deadline|due|last\s*date|submit)/i);
+  var noteCol = find(/^(note|remark|detail|comment|description|instruction)/i);
+  var urlCol  = find(/^(link|url)/i);
+  if (setCol < 0) setCol = 0;
+  if (probCol < 0) probCol = setCol === 0 ? 1 : 0;      // a sheet with no Problem heading
+
+  var cell = function (r, c) { return c >= 0 && c < r.length && r[c] != null ? String(r[c]).trim() : ''; };
+  var tz = Session.getScriptTimeZone();
+  var items = [], cur = null;
+
+  rows.slice(1).forEach(function (r) {
+    var key  = cell(r, setCol);
+    var text = cell(r, probCol);
+    if (!key && !text) return;                          // blank spacer row
+
+    if (key && (!cur || cur.key !== key)) {
+      cur = { key: key, title: /^\d+$/.test(key) ? 'Homework ' + key : key, deadline: '', problems: [] };
+      items.push(cur);
+    }
+    if (!cur) {                                         // problems before any set name
+      cur = { key: '1', title: 'Homework 1', deadline: '', problems: [] };
+      items.push(cur);
+    }
+
+    var due = dueCol >= 0 && dueCol < r.length ? r[dueCol] : '';
+    if (Object.prototype.toString.call(due) === '[object Date]') due = Utilities.formatDate(due, tz, 'yyyy-MM-dd');
+    else due = String(due == null ? '' : due).trim();
+    if (due && !cur.deadline) cur.deadline = due;       // the set's deadline: first one wins
+
+    if (text) cur.problems.push({ text: text, url: cell(r, urlCol), note: cell(r, noteCol) });
+  });
+
+  items.forEach(function (it) { delete it.key; });
+  return {
+    section: 'Section ' + want, items: items,
+    updated: DriveApp.getFileById(s.id).getLastUpdated().toISOString()
+  };
+}
