@@ -9,12 +9,12 @@ const CONFIG = {
   //  - Or paste your Google Apps Script web app URL to load the Drive folder
   //    (Module folders > Unit folders > files + links.txt). See README.md.
   
-  scriptUrl:   "https://script.google.com/macros/s/AKfycbyQwB3Bd9BSuj1bcUGzMCVmea4TApwO9qnb_kmVjI4zFtKWIRGkdWjQQHNr1BPUuxUl/exec",
+  scriptUrl:   "https://script.google.com/macros/s/AKfycbyt_9GsldxhxOvZffPsIoNwHOMNEkhs3Uqmjpiic1OmeCVjq-salgZm3Hbj-Zgnk4li/exec",
 
   // Assignment tracker: the Apps Script web app URL that reads your marks sheets.
   // It can be the same deployment as scriptUrl (set MARK_SHEETS in Code.gs).
   // Leave empty to show sample data.
-  trackerUrl:  "https://script.google.com/macros/s/AKfycbyQwB3Bd9BSuj1bcUGzMCVmea4TApwO9qnb_kmVjI4zFtKWIRGkdWjQQHNr1BPUuxUl/exec",
+  trackerUrl:  "https://script.google.com/macros/s/AKfycbyt_9GsldxhxOvZffPsIoNwHOMNEkhs3Uqmjpiic1OmeCVjq-salgZm3Hbj-Zgnk4li/exec",
 
   // Syllabus PDF download link (Google Drive "anyone with link" sharing URL).
   // The syllabus file should be in the same Drive folder. Paste the direct link here.
