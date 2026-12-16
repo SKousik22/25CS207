@@ -460,3 +460,73 @@ code { background: var(--line); padding: 1px 6px; border-radius: 4px; font: .85e
   .cs-table thead th:nth-child(4), .cs-table thead th:nth-child(6) { display: none; }
   .cs-table thead th:nth-child(5)::after { content: " case"; }
 }
+
+/* ===================== Homework ===================== */
+.hw-pick { margin-top: 22px; }
+#hwResult { margin-top: 26px; }
+
+.hw-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 18px; margin-bottom: 14px; }
+.hw-sec { font: 700 .72rem var(--mono); text-transform: uppercase; letter-spacing: .14em; color: var(--accent);
+          border: 1px solid var(--accent); border-radius: 999px; padding: 5px 12px; }
+.hw-counts { font: 500 .9rem var(--body); color: var(--muted); }
+.hw-counts b { color: var(--text); }
+.hw-counts b.urgent { color: var(--hot); }
+.hw-when { margin-left: auto; font: 500 .72rem var(--mono); color: var(--muted); }
+
+.hw-list { display: grid; gap: 10px; }
+
+/* ---- the bar ---- */
+.hw-group { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--c, var(--line));
+            border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
+.hw-group.hw-today { --c: var(--hot); }
+.hw-group.hw-soon  { --c: var(--neon); }
+.hw-group.hw-none  { --c: var(--rule); }
+.hw-group.hw-past  { --c: var(--line); background: color-mix(in srgb, var(--surface) 72%, #000); opacity: .55; }
+.hw-group.hw-past:hover, .hw-group.hw-past[open] { opacity: .9; }
+
+.hw-group > summary { display: grid; grid-template-columns: 1fr auto auto; align-items: center;
+                      gap: 14px; padding: 15px 18px; cursor: pointer; list-style: none; }
+.hw-group > summary::-webkit-details-marker { display: none; }
+.hw-group > summary:hover { background: var(--surface-2); }
+.hw-group > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+
+.hw-body { display: grid; gap: 2px; min-width: 0; }
+.hw-t { font: 700 1.05rem var(--display); color: var(--text); letter-spacing: .01em; }
+.hw-group.hw-past .hw-t { color: var(--muted); }
+.hw-count { font: 500 .78rem var(--mono); color: var(--muted); }
+
+.hw-due { justify-self: end; text-align: right; font: 600 .82rem var(--mono); white-space: nowrap;
+          display: grid; gap: 2px; background: none; padding: 0; border-radius: 0; }
+.hw-due.hw-open   { color: var(--neon); }
+.hw-due.hw-urgent { color: var(--hot); font-weight: 700; text-shadow: 0 0 14px rgba(255,61,113,.5);
+                    white-space: normal; }
+.hw-due.hw-closed, .hw-due.hw-nodate { color: var(--muted); font-weight: 500; }
+.hw-in { font: 500 .7rem var(--mono); color: var(--muted); letter-spacing: .06em; }
+
+.hw-chev { width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+           transform: rotate(45deg); transition: transform .18s ease; margin-right: 2px; }
+.hw-group[open] > summary .hw-chev { transform: rotate(225deg); }
+
+/* ---- the problems ---- */
+.hw-panel { padding: 2px 18px 16px 18px; border-top: 1px dashed var(--line); margin: 0 0 0 0; }
+.hw-problems { margin: 14px 0 0 0; padding-left: 1.6em; display: grid; gap: 11px; }
+.hw-problems li { color: var(--text); }
+.hw-problems li::marker { color: var(--c, var(--muted)); font: 700 .85rem var(--mono); }
+.hw-p-t { font: 400 1rem var(--body); color: var(--text); text-decoration: none; }
+a.hw-p-t:hover { color: var(--accent); text-decoration: underline; }
+.hw-group.hw-past .hw-p-t { color: var(--muted); }
+.hw-p-note { display: block; margin-top: 2px; font: 400 .84rem var(--body); color: var(--muted); }
+.hw-empty { margin: 14px 0 0 0; font: 400 .9rem var(--body); color: var(--muted); }
+
+@media (max-width: 680px) {
+  .hw-group > summary { grid-template-columns: 1fr auto; gap: 6px 12px; padding: 14px 15px; }
+  .hw-body { grid-column: 1; grid-row: 1; }
+  .hw-chev { grid-column: 2; grid-row: 1; align-self: center; }
+  .hw-due  { grid-column: 1 / -1; grid-row: 2; justify-self: start; text-align: left; margin-top: 2px; }
+  .hw-when { margin-left: 0; }
+  .hw-panel { padding: 2px 15px 14px 15px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hw-group.hw-today { animation: hwPulse 2.6s ease-in-out infinite; }
+  @keyframes hwPulse { 0%,100% { box-shadow: var(--shadow); } 50% { box-shadow: var(--shadow), 0 0 22px -6px var(--hot); } }
+}
