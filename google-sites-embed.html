@@ -470,6 +470,76 @@ code { background: var(--line); padding: 1px 6px; border-radius: 4px; font: .85e
   .cs-table thead th:nth-child(4), .cs-table thead th:nth-child(6) { display: none; }
   .cs-table thead th:nth-child(5)::after { content: " case"; }
 }
+
+/* ===================== Homework ===================== */
+.hw-pick { margin-top: 22px; }
+#hwResult { margin-top: 26px; }
+
+.hw-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px 18px; margin-bottom: 14px; }
+.hw-sec { font: 700 .72rem var(--mono); text-transform: uppercase; letter-spacing: .14em; color: var(--accent);
+          border: 1px solid var(--accent); border-radius: 999px; padding: 5px 12px; }
+.hw-counts { font: 500 .9rem var(--body); color: var(--muted); }
+.hw-counts b { color: var(--text); }
+.hw-counts b.urgent { color: var(--hot); }
+.hw-when { margin-left: auto; font: 500 .72rem var(--mono); color: var(--muted); }
+
+.hw-list { display: grid; gap: 10px; }
+
+/* ---- the bar ---- */
+.hw-group { background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--c, var(--line));
+            border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
+.hw-group.hw-today { --c: var(--hot); }
+.hw-group.hw-soon  { --c: var(--neon); }
+.hw-group.hw-none  { --c: var(--rule); }
+.hw-group.hw-past  { --c: var(--line); background: color-mix(in srgb, var(--surface) 72%, #000); opacity: .55; }
+.hw-group.hw-past:hover, .hw-group.hw-past[open] { opacity: .9; }
+
+.hw-group > summary { display: grid; grid-template-columns: 1fr auto auto; align-items: center;
+                      gap: 14px; padding: 15px 18px; cursor: pointer; list-style: none; }
+.hw-group > summary::-webkit-details-marker { display: none; }
+.hw-group > summary:hover { background: var(--surface-2); }
+.hw-group > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+
+.hw-body { display: grid; gap: 2px; min-width: 0; }
+.hw-t { font: 700 1.05rem var(--display); color: var(--text); letter-spacing: .01em; }
+.hw-group.hw-past .hw-t { color: var(--muted); }
+.hw-count { font: 500 .78rem var(--mono); color: var(--muted); }
+
+.hw-due { justify-self: end; text-align: right; font: 600 .82rem var(--mono); white-space: nowrap;
+          display: grid; gap: 2px; background: none; padding: 0; border-radius: 0; }
+.hw-due.hw-open   { color: var(--neon); }
+.hw-due.hw-urgent { color: var(--hot); font-weight: 700; text-shadow: 0 0 14px rgba(255,61,113,.5);
+                    white-space: normal; }
+.hw-due.hw-closed, .hw-due.hw-nodate { color: var(--muted); font-weight: 500; }
+.hw-in { font: 500 .7rem var(--mono); color: var(--muted); letter-spacing: .06em; }
+
+.hw-chev { width: 9px; height: 9px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted);
+           transform: rotate(45deg); transition: transform .18s ease; margin-right: 2px; }
+.hw-group[open] > summary .hw-chev { transform: rotate(225deg); }
+
+/* ---- the problems ---- */
+.hw-panel { padding: 2px 18px 16px 18px; border-top: 1px dashed var(--line); margin: 0 0 0 0; }
+.hw-problems { margin: 14px 0 0 0; padding-left: 1.6em; display: grid; gap: 11px; }
+.hw-problems li { color: var(--text); }
+.hw-problems li::marker { color: var(--c, var(--muted)); font: 700 .85rem var(--mono); }
+.hw-p-t { font: 400 1rem var(--body); color: var(--text); text-decoration: none; }
+a.hw-p-t:hover { color: var(--accent); text-decoration: underline; }
+.hw-group.hw-past .hw-p-t { color: var(--muted); }
+.hw-p-note { display: block; margin-top: 2px; font: 400 .84rem var(--body); color: var(--muted); }
+.hw-empty { margin: 14px 0 0 0; font: 400 .9rem var(--body); color: var(--muted); }
+
+@media (max-width: 680px) {
+  .hw-group > summary { grid-template-columns: 1fr auto; gap: 6px 12px; padding: 14px 15px; }
+  .hw-body { grid-column: 1; grid-row: 1; }
+  .hw-chev { grid-column: 2; grid-row: 1; align-self: center; }
+  .hw-due  { grid-column: 1 / -1; grid-row: 2; justify-self: start; text-align: left; margin-top: 2px; }
+  .hw-when { margin-left: 0; }
+  .hw-panel { padding: 2px 15px 14px 15px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hw-group.hw-today { animation: hwPulse 2.6s ease-in-out infinite; }
+  @keyframes hwPulse { 0%,100% { box-shadow: var(--shadow); } 50% { box-shadow: var(--shadow), 0 0 22px -6px var(--hot); } }
+}
 </style>
 </head>
 <body>
@@ -531,6 +601,12 @@ code { background: var(--line); padding: 1px 6px; border-radius: 4px; font: .85e
         <span class="vt-title">Cheat sheet</span>
         <span class="vt-sub">Time and space complexity of every algorithm in the course, plus Master theorem.</span>
         <span class="vt-meta" id="vtMeta-cheatsheet"></span>
+      </a>
+      <a href="#homework" class="vt" data-view="homework" style="--i:6;--c:var(--t-notes)">
+        <span class="vt-top"><span class="vt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7V3.5M12 3.5 9.5 6M12 3.5 14.5 6"/><rect x="3.5" y="7" width="17" height="13.5" rx="2.5"/><path d="M8 11.5h8M8 15.5h5"/></svg></span><span class="vt-here">Viewing</span></span>
+        <span class="vt-title">Homework</span>
+        <span class="vt-sub">This week's problems and their deadlines, for your section.</span>
+        <span class="vt-meta" id="vtMeta-homework">Pick your section</span>
       </a>
       <a href="#tracker" class="vt" data-view="tracker" style="--i:5;--c:var(--t-video)">
         <span class="vt-top"><span class="vt-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="vt-here">Viewing</span></span>
@@ -633,6 +709,22 @@ code { background: var(--line); padding: 1px 6px; border-radius: 4px; font: .85e
     </div>
     <div class="wrap" id="csList"><p class="empty">Loading…</p></div>
   </div>
+
+  <section id="view-homework" class="wrap" hidden>
+    <div class="tr-card">
+      <div class="tr-intro">
+        <p class="kicker">Homework</p>
+        <h2>Homework &amp; deadlines</h2>
+        <p>Choose your section to see the problems set for it and when each one is due.</p>
+      </div>
+      <div id="hwPick" class="chips hw-pick">
+        <button class="chip" data-section="8" aria-pressed="false">Section 8</button>
+        <button class="chip" data-section="16" aria-pressed="false">Section 16</button>
+      </div>
+      <p id="hwMsg" class="tr-msg" role="status" aria-live="polite"></p>
+    </div>
+    <div id="hwResult" hidden></div>
+  </section>
 
   <section id="view-tracker" class="wrap" hidden>
     <div class="tr-card">
@@ -1234,8 +1326,10 @@ function mergeDrive(data) {
     const pno = splitTitle(pm.title).no || String(i + 1);
     const dm = dmods.find(m => (String(m.title).match(/module\s*(\d+)/i) || [])[1] === pno);
     if (dm) used.add(dm);
+    const matched = new Set();
     const units = pm.units.map((pu, j) => {
       const du = dm && (dm.units || []).find(u => (String(u.title).match(/unit\s*(\d+)/i) || [])[1] === String(j + 1));
+      if (du) matched.add(du);
       const files = du ? du.items.slice() : [];
       const taken = new Set();
       const items = pu.items.map((pi, k) => {
@@ -1255,6 +1349,9 @@ function mergeDrive(data) {
       const extra = files.filter((f, x) => !taken.has(x));
       return { title: pu.title, items: items.concat(extra) };
     });
+    // a Drive folder that is not one of the planned units (or loose files in the module
+    // folder, which arrive as "General") must still be shown, not silently dropped
+    if (dm) (dm.units || []).forEach(u => { if (!matched.has(u) && (u.items || []).length) units.push(u); });
     return { title: pm.title, units };
   });
   dmods.filter(m => !used.has(m) && /^\s*module\s*\d/i.test(m.title)).forEach(m => out.push(m));
@@ -1446,7 +1543,7 @@ async function loadDrive() {
    The open section is kept in `currentView`. The address bar is updated when the browser
    allows it, so links like yoursite/#exercises still work; inside sandboxed previews and
    some embeds that isn't allowed, and the page simply works without it. */
-const VIEWS = ["materials", "exercises", "labs", "papers", "cheatsheet", "tracker"];
+const VIEWS = ["materials", "exercises", "labs", "papers", "cheatsheet", "homework", "tracker"];
 let currentView = null;
 
 function viewFromHash(h) {
@@ -2063,6 +2160,174 @@ document.getElementById("qpChips").addEventListener("click", e => {
       msg.textContent = err.message || "Something went wrong. Please try again."; msg.classList.add("err");
     }
   }
+})();
+
+</script>
+  <script>
+/* ===================== Homework (per section) =====================
+   Reads one Google Sheet per section through the same Apps Script web app.
+   One row per PROBLEM; rows are grouped into homework sets.
+
+     Homework   | Problem                          | Deadline   | Note
+     Homework 1 | Prove the Master theorem, case 2 | 20/12/2026 | Show every step
+                | Solve T(n) = 2T(n/2) + n log n   |            |
+     Homework 2 | Trace Kruskal on the given graph | 27/12/2026 |
+
+   Leave the Homework cell empty to add another problem to the set above.
+   The deadline belongs to the set: type it once, on the set's first row.   */
+(function () {
+  const $ = id => document.getElementById(id);
+  const SECTIONS = ["8", "16"];
+  const PICK_KEY = "daa-section";
+  let cache = {};
+
+  /* ---------- dates ---------- */
+  const midnight = d => new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  function parseDate(v) {
+    const s = String(v || "").trim();
+    if (!s) return null;
+    let m = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);              // 2026-12-20 (what the script sends)
+    if (m) return new Date(+m[1], +m[2] - 1, +m[3]);
+    m = s.match(/^(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})$/);         // 20/12/2026, day first
+    if (m) return new Date(+m[3], +m[2] - 1, +m[1]);
+    const d = new Date(s);
+    return isNaN(d) ? null : midnight(d);
+  }
+  const fmt = d => d.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+  const daysAway = d => Math.round((midnight(d) - midnight(new Date())) / 86400000);
+
+  /* ---------- sample data until the sheets are connected ---------- */
+  function demo(section) {
+    const day = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.toISOString().slice(0, 10); };
+    const p = (text, note) => ({ text, note: note || "", url: "" });
+    return {
+      demo: true, section: "Section " + section, updated: new Date().toISOString(),
+      items: [
+        { title: "Homework 1", deadline: day(-7), problems: [
+          p("State and prove the Master theorem, case 2", "Show every step"),
+          p("Solve T(n) = 2T(n/2) + n log n by substitution"),
+          p("Give the recurrence tree for T(n) = 3T(n/4) + n²")] },
+        { title: "Homework 2", deadline: day(0), problems: [
+          p("Prove that the greedy choice is optimal for fractional knapsack"),
+          p("Build the Huffman tree for the given frequency table", "By hand"),
+          p("Show that Kruskal's algorithm produces a minimum spanning tree"),
+          p("Compare Prim and Kruskal on a dense graph, with reasoning")] },
+        { title: "Homework 3", deadline: day(5), problems: [
+          p("Write the recurrence for 0/1 knapsack and justify it"),
+          p("Prove optimal substructure for the longest common subsequence"),
+          p("Explain why 0/1 knapsack has no greedy solution")] },
+        { title: "Homework 4", deadline: day(12), problems: [
+          p("Describe the state space tree for the n-queens problem"),
+          p("Derive a bound for the travelling salesman branch and bound")] }
+      ]
+    };
+  }
+
+  async function fetchHomework(section) {
+    if (cache[section]) return cache[section];
+    const url = CONFIG.homeworkUrl || CONFIG.trackerUrl || CONFIG.scriptUrl || "";
+    let data;
+    if (!url) data = demo(section);
+    else {
+      const res = await fetch(url + (url.includes("?") ? "&" : "?") + new URLSearchParams({ homework: section }));
+      if (!res.ok) throw new Error("Could not reach the homework sheet. Please try again in a moment.");
+      data = await res.json();
+      if (data.error) throw new Error(data.error);
+      if (data.notConfigured) data = demo(section);        // sheets not set up yet: show samples
+    }
+    cache[section] = data;
+    return data;
+  }
+
+  /* ---------- render ---------- */
+  function render(data) {
+    const sets = (data.items || []).map(it => {
+      const d = parseDate(it.deadline);
+      const n = d ? daysAway(d) : null;
+      const state = d === null ? "hw-none" : n < 0 ? "hw-past" : n === 0 ? "hw-today" : "hw-soon";
+      return { ...it, d, n, state, problems: it.problems || [] };
+    });
+
+    // nearest deadline first; closed sets last, most recently closed first
+    const rank = { "hw-today": 0, "hw-soon": 1, "hw-none": 2, "hw-past": 3 };
+    sets.sort((a, b) => rank[a.state] - rank[b.state] ||
+      (a.state === "hw-past" ? b.n - a.n : (a.n ?? 1e9) - (b.n ?? 1e9)));
+
+    const open   = sets.filter(s => s.state === "hw-today" || s.state === "hw-soon").length;
+    const today  = sets.filter(s => s.state === "hw-today").length;
+    const closed = sets.filter(s => s.state === "hw-past").length;
+    const firstOpen = sets.findIndex(s => s.state !== "hw-past");   // expand the most urgent one
+
+    const bars = sets.map((s, i) => {
+      let due;
+      if (s.state === "hw-past")        due = `<span class="hw-due hw-closed">Closed · ${fmt(s.d)}</span>`;
+      else if (s.state === "hw-today")  due = `<span class="hw-due hw-urgent">Hurry! The deadline is today.</span>`;
+      else if (s.state === "hw-soon")   due = `<span class="hw-due hw-open">Due ${fmt(s.d)}<span class="hw-in">${s.n} day${s.n === 1 ? "" : "s"} left</span></span>`;
+      else                              due = `<span class="hw-due hw-nodate">No deadline</span>`;
+
+      const list = s.problems.length
+        ? `<ol class="hw-problems">${s.problems.map(p => {
+            const t = esc(p.text || "");
+            const body = p.url
+              ? `<a class="hw-p-t" href="${esc(p.url)}" target="_blank" rel="noopener">${t}<span aria-hidden="true"> ↗</span></a>`
+              : `<span class="hw-p-t">${t}</span>`;
+            return `<li>${body}${p.note ? `<span class="hw-p-note">${esc(p.note)}</span>` : ""}</li>`;
+          }).join("")}</ol>`
+        : `<p class="hw-empty">The problems for this homework haven't been posted yet.</p>`;
+
+      const n = s.problems.length;
+      return `<details class="hw-group ${s.state}"${i === firstOpen ? " open" : ""}>
+        <summary>
+          <span class="hw-body">
+            <span class="hw-t">${esc(s.title || "Homework")}</span>
+            <span class="hw-count">${n} problem${n === 1 ? "" : "s"}</span>
+          </span>
+          ${due}
+          <span class="hw-chev" aria-hidden="true"></span>
+        </summary>
+        <div class="hw-panel">${list}</div>
+      </details>`;
+    }).join("");
+
+    const when = data.updated
+      ? new Date(data.updated).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" }) : "";
+    $("hwResult").innerHTML = `
+      <div class="hw-head">
+        <span class="hw-sec">${esc(data.section || "")}</span>
+        <span class="hw-counts"><b>${open}</b> open${today ? ` · <b class="urgent">${today}</b> due today` : ""} · <b>${closed}</b> closed</span>
+        ${when ? `<span class="hw-when">Sheet updated ${esc(when)}</span>` : ""}
+      </div>
+      ${sets.length ? `<div class="hw-list">${bars}</div>`
+                    : `<p class="note">No homework posted for this section yet.</p>`}
+      ${data.demo ? `<p class="note">Sample homework. Connect your homework sheets in <code>Code.gs</code> to show the real list.</p>` : ""}`;
+    $("hwResult").hidden = false;
+    return open;
+  }
+
+  async function choose(section) {
+    try { localStorage.setItem(PICK_KEY, section); } catch (e) { /* ignore */ }
+    document.querySelectorAll("#hwPick .chip").forEach(b =>
+      b.setAttribute("aria-pressed", b.dataset.section === section));
+    $("hwMsg").textContent = "Loading…";
+    $("hwResult").hidden = true;
+    try {
+      const data = await fetchHomework(section);
+      $("hwMsg").textContent = "";
+      const open = render(data);
+      $("vtMeta-homework").textContent = `Section ${section} · ${open} open`;
+    } catch (err) {
+      $("hwMsg").textContent = err.message;
+    }
+  }
+
+  document.getElementById("hwPick").addEventListener("click", e => {
+    const b = e.target.closest(".chip"); if (b) choose(b.dataset.section);
+  });
+
+  // remember the section between visits
+  let saved = null;
+  try { saved = localStorage.getItem(PICK_KEY); } catch (e) { /* ignore */ }
+  if (SECTIONS.includes(saved)) choose(saved);
 })();
 
 </script>
