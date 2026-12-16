@@ -68,8 +68,8 @@ const MARK_SHEETS = [
 // Format the Deadline column as a Date (Format > Number > Date). An optional Link
 // column makes a problem clickable. Edits show at once - no refresh, no redeploy.
 const HOMEWORK_SHEETS = [
-  { section: '8',  id: 'HOMEWORK_SHEET_ID_FOR_SECTION_8' },
-  { section: '16', id: 'HOMEWORK_SHEET_ID_FOR_SECTION_16' }
+  { section: '8',  id: '1pYXtR-8gX-ZaE0U4aIR9H21wLHyrXP4ISF1KIx08p2Y' },
+  { section: '16', id: '1oaITeRWSS3_4SoahW2sLkmbvPM0Tx7c8FhPZf0I9dW8' }
 ];
 
 function doGet(e) {
