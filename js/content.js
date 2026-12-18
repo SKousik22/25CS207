@@ -27,11 +27,11 @@ const CONTENT = [
           { type: "notes", title: "Pseudocode & expressing algorithms", url: "https://drive.google.com/file/d/108WOd5CTBvBJlv9pi420Yc62z2keSlSu/view?usp=sharing" },
           { type: "notes", title: "Performance analysis – space & time complexity", url: "https://drive.google.com/file/d/1uDK9nX82Zylz4__iHmPdKizRT63rw7wY/view?usp=drive_link" },
           { type: "notes", title: "Asymptotic notations – Big-O, Ω, Θ", url: "https://drive.google.com/file/d/1OR4taI0UTH2WVHJX1LzoOj4u7WeNbVFR/view?usp=drive_link" },
-          { type: "slides", title: "Randomized algorithms", url: "#" },
-          { type: "slides", title: "Substitution method", url: "#" },
-          { type: "slides", title: "Recurrence tree method", url: "#" },
-          { type: "slides", title: "Master's theorem", url: "#" },
-          { type: "slides", title: "Disjoint sets", url: "#" },
+          { type: "notes", title: "Randomized algorithms", url: "https://drive.google.com/file/d/1Ki4_kiBCs8iFSF2iKvo3onKrf1TbjnIZ/view?usp=drive_link" },
+          { type: "notes", title: "Substitution method", url: "#" },
+          { type: "notes", title: "Recurrence tree method", url: "#" },
+          { type: "notes", title: "Master's theorem", url: "#" },
+          { type: "notes", title: "Disjoint sets", url: "#" },
 
 
            {type: "blog", title: "Space Complexity and Auxiliary Space", url: "https://www.geeksforgeeks.org/dsa/g-fact-86/"}
