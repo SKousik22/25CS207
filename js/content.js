@@ -31,7 +31,10 @@ const CONTENT = [
           { type: "slides", title: "Substitution method", url: "#" },
           { type: "slides", title: "Recurrence tree method", url: "#" },
           { type: "slides", title: "Master's theorem", url: "#" },
-          { type: "slides", title: "Disjoint sets", url: "#" }
+          { type: "slides", title: "Disjoint sets", url: "#" },
+
+
+           {type: "blog", title: "Space Complexity and Auxiliary Space", url: "https://www.geeksforgeeks.org/dsa/g-fact-86/"}
         ]
       },
       /* ============ MODULE 1 : UNIT 2 ============ */
