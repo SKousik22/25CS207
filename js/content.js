@@ -24,10 +24,10 @@ const CONTENT = [
       {
         title: "Unit 1 – Foundations of Algorithm Analysis",
         items: [
-          { type: "notes", title: "Pseudocode & expressing algorithms", url: "https://drive.google.com/file/d/108WOd5CTBvBJlv9pi420Yc62z2keSlSu/view?usp=sharing" },
+          { type: "notes", title: "Expressing Algorithms: Pseudo-code and Flowcharts", url: "https://drive.google.com/file/d/108WOd5CTBvBJlv9pi420Yc62z2keSlSu/view?usp=sharing" },
           { type: "notes", title: "Performance analysis – space & time complexity", url: "https://drive.google.com/file/d/1uDK9nX82Zylz4__iHmPdKizRT63rw7wY/view?usp=drive_link" },
           { type: "notes", title: "Asymptotic notations – Big-O, Ω, Θ", url: "https://drive.google.com/file/d/1OR4taI0UTH2WVHJX1LzoOj4u7WeNbVFR/view?usp=drive_link" },
-          { type: "notes", title: "Randomized algorithms", url: "https://drive.google.com/file/d/1Ki4_kiBCs8iFSF2iKvo3onKrf1TbjnIZ/view?usp=drive_link" },
+          { type: "notes", title: "Probabilistic Analysis and Randomized Algorithms", url: "https://drive.google.com/file/d/1Ki4_kiBCs8iFSF2iKvo3onKrf1TbjnIZ/view?usp=drive_link" },
           { type: "notes", title: "Substitution method", url: "#" },
           { type: "notes", title: "Recurrence tree method", url: "#" },
           { type: "notes", title: "Master's theorem", url: "#" },
