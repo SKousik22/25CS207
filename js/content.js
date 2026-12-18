@@ -24,7 +24,7 @@ const CONTENT = [
       {
         title: "Unit 1 – Foundations of Algorithm Analysis",
         items: [
-          { type: "slides", title: "Pseudocode & expressing algorithms", url: "https://drive.google.com/file/d/108WOd5CTBvBJlv9pi420Yc62z2keSlSu/view?usp=sharing" },
+          { type: "notes", title: "Pseudocode & expressing algorithms", url: "https://drive.google.com/file/d/108WOd5CTBvBJlv9pi420Yc62z2keSlSu/view?usp=sharing" },
           { type: "slides", title: "Performance analysis – space & time complexity", url: "https://drive.google.com/file/d/1AAFLeX4bWp35inUSFwCpIHDaBtITy_4o/view?usp=drive_link" },
           { type: "slides", title: "Asymptotic notations – Big-O, Ω, Θ", url: "https://drive.google.com/file/d/17zaOQDvlrCP4I0rnGTyR_Vueo4yE_njj/view?usp=drive_link" },
           { type: "slides", title: "Randomized algorithms", url: "#" },
