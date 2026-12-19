@@ -3,6 +3,7 @@ const CONFIG = {
   courseTitle: "Design and Analysis of Algorithms",
   classTag:    "25CS207 · II-II (2nd Year, 2nd Semester) · Winter 2026-27",
   instructor:  "Kousik Samanta",
+  office: "NB-420 · N-Block · VFSTR",
 
   // Where the materials come from:
   //  - Leave scriptUrl empty to use js/content.js (type your modules, units and links there).
