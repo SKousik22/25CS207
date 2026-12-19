@@ -481,6 +481,9 @@ async function init() {
   document.getElementById("classTag").textContent = CONFIG.classTag;
   document.getElementById("instructor").textContent = CONFIG.instructor;
   document.getElementById("avatar").textContent = CONFIG.instructor.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+  if (CONFIG.office) {
+    document.getElementById("office").textContent = `Office: ${CONFIG.office}`;
+  };
   document.getElementById("footer").textContent = `${CONFIG.courseTitle} · ${CONFIG.classTag} · ${CONFIG.instructor}`;
 
   // Syllabus download button
