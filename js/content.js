@@ -34,7 +34,7 @@ const CONTENT = [
           { type: "notes", title: "Disjoint sets", url: "#" },
 
 
-           {type: "blog", title: "Space Complexity and Auxiliary Space", url: "https://www.geeksforgeeks.org/dsa/g-fact-86/"}
+           {type: "blog", title: "Space Complexity and Auxiliary Space", url: "https://www.geeksforgeeks.org/dsa/g-fact-86/"},
            {type: "blog", title: "How are variables stored in and retrieved from a program stack?", url: "https://cs.stackexchange.com/questions/76871/how-are-variables-stored-in-and-retrieved-from-the-program-stack"}
         ]
       },
